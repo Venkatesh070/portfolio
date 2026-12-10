@@ -8,15 +8,22 @@ export const projectTypes = [
 ] as const;
 
 export const budgetRanges = [
-  "Under $1,000",
-  "$1,000–$3,000",
-  "$3,000–$5,000",
-  "$5,000–$10,000",
-  "$10,000+",
+  "₹40,000 – ₹75,000",
+  "₹75,000 – ₹1,25,000",
+  "₹1,25,000 – ₹2,00,000",
+  "Above ₹2,00,000",
+] as const;
+
+export const launchTimelines = [
+  "As soon as possible",
+  "In 1 to 3 months",
+  "In 3 to 6 months",
+  "Just planning ahead",
 ] as const;
 
 export type ProjectType = (typeof projectTypes)[number];
 export type BudgetRange = (typeof budgetRanges)[number];
+export type LaunchTimeline = (typeof launchTimelines)[number];
 export type FeatureStatus = "completed" | "planned";
 export type MockupVariant = "mobile" | "erp" | "platform";
 export type ServiceIcon =
@@ -53,6 +60,10 @@ export interface Project {
   features: ProjectFeature[];
   mockup: MockupVariant;
   inquiryType: ProjectType;
+  /** Shown in the home Selected WORKS stack. */
+  featured?: boolean;
+  /** Platform filters on /works (e.g. React Native, Flutter). */
+  platforms?: string[];
   image?: string;
   imageAlt?: string;
 }
@@ -97,5 +108,8 @@ export interface ContactFieldErrors {
 export interface ContactResponse {
   ok: boolean;
   message?: string;
+  emailSent?: boolean;
+  whatsappSent?: boolean;
+  telegramSent?: boolean;
   fieldErrors?: ContactFieldErrors;
 }

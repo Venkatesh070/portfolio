@@ -1,0 +1,22 @@
+import { LegalDoc, termsSections } from "@/components/legal/LegalDoc";
+import { getPublicContacts, isEmail, site } from "@/lib/utils";
+
+export const metadata = {
+  title: `Terms of use | ${site.name}`,
+  description: "Terms of use for Venkatesh Thanneeru’s portfolio and freelance engagements.",
+};
+
+export default function TermsPage() {
+  const { email } = getPublicContacts();
+  const mail = isEmail(email) ? email : "";
+
+  return (
+    <LegalDoc
+      kind="terms"
+      title="Terms of use"
+      updated="9 October 2026"
+      intro="These terms explain how you can use this portfolio website and how freelance project work is usually agreed. The written proposal for your project always takes priority."
+      sections={termsSections(mail)}
+    />
+  );
+}

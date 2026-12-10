@@ -1,5 +1,5 @@
+import { deliverEnquiry } from "@/lib/enquiryDelivery";
 import { projectBySlug } from "@/lib/utils";
-import { sendContactEmail } from "@/lib/email";
 import { contactSchema, fieldErrorsFromZod } from "@/lib/validations";
 import type { ContactFieldErrors } from "@/types";
 
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         ok: false,
-        message: "Too many messages from this network. Please try again later or use email.",
+        message: "Too many messages from this network. Please try again later.",
       },
       { status: 429 },
     );
@@ -87,7 +87,7 @@ export async function POST(request: Request) {
     typeof body.website === "string" &&
     body.website.length > 0
   ) {
-    return Response.json({ ok: true });
+    return Response.json({ ok: true, emailSent: true, whatsappSent: true });
   }
 
   const parsed = contactSchema.safeParse(body);
@@ -104,7 +104,7 @@ export async function POST(request: Request) {
   }
 
   const elapsed = Date.now() - parsed.data.formStartedAt;
-  if (!Number.isFinite(elapsed) || elapsed < 1500 || elapsed > 12 * 60 * 60 * 1000) {
+  if (!Number.isFinite(elapsed) || elapsed < 800 || elapsed > 12 * 60 * 60 * 1000) {
     return Response.json(
       { ok: false, message: "Please wait a moment and send the form again." },
       { status: 400 },
@@ -119,7 +119,13 @@ export async function POST(request: Request) {
   }
 
   try {
-    await sendContactEmail(parsed.data);
+    const results = await deliverEnquiry(parsed.data);
+    return Response.json({
+      ok: true,
+      emailSent: results.emailSent,
+      whatsappSent: results.whatsappSent,
+      telegramSent: results.telegramSent,
+    });
   } catch (error) {
     const code = error instanceof Error ? error.message : "";
     if (code === "EMAIL_NOT_CONFIGURED") {
@@ -127,7 +133,7 @@ export async function POST(request: Request) {
         {
           ok: false,
           message:
-            "Email delivery is not set up yet. Please use the email or WhatsApp link instead.",
+            "Email delivery is not set up. Add GMAIL_APP_PASSWORD or RESEND_API_KEY in .env.local.",
         },
         { status: 503 },
       );
@@ -135,11 +141,9 @@ export async function POST(request: Request) {
     return Response.json(
       {
         ok: false,
-        message: "The message could not be sent. Please try again or use email.",
+        message: "The enquiry could not be delivered. Please try again in a moment.",
       },
       { status: 502 },
     );
   }
-
-  return Response.json({ ok: true });
 }

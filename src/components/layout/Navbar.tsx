@@ -1,9 +1,15 @@
 "use client";
 
+import Image from "next/image";
 import { Menu, X } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { FormattedEmail } from "@/components/ui/FormattedEmail";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
 import { serviceId, services } from "@/data/services";
+import { getPublicContacts, isEmail } from "@/lib/utils";
+
+const brandAvatar = "/images/venkatesh-portrait.jpg";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -13,6 +19,9 @@ export function Navbar() {
   const [servicesOpen, setServicesOpen] = useState(false);
   const bar = useRef<HTMLElement>(null);
   const servicesMenuId = useId();
+  const contacts = getPublicContacts();
+  const email = isEmail(contacts.email) ? contacts.email : "";
+  const mailHref = email ? `mailto:${email}` : "";
 
   useEffect(() => {
     if (!onHome) {
@@ -71,12 +80,34 @@ export function Navbar() {
 
   return (
     <header ref={bar} className={shown ? "site-bar" : "site-bar is-away"} inert={shown ? undefined : true}>
-      <a className="site-brand" href={onHome ? "#home" : "/"}>
-        Venkatesh
-      </a>
+      <div className="site-left">
+        <a className="site-brand" href={onHome ? "#home" : "/"}>
+          <Image src={brandAvatar} alt="" width={32} height={32} />
+          Venkatesh
+        </a>
+        <div className="site-meta">
+          <p className="site-avail">
+            <i aria-hidden="true" />
+            Available for work
+          </p>
+          <div className="site-channels">
+            {email ? (
+              <a className="site-mail" href={mailHref}>
+                <FormattedEmail email={email} />
+              </a>
+            ) : null}
+            {email ? <span className="site-sep" aria-hidden="true">|</span> : null}
+            <WhatsAppLink className="site-wa" />
+          </div>
+        </div>
+      </div>
       <div className="site-tools">
         <nav className="site-pill" aria-label="Primary">
-          <a href={hrefFor("projects")} onClick={closeMenus}>
+          <a
+            href="/works"
+            className={pathname === "/works" ? "is-active" : undefined}
+            onClick={closeMenus}
+          >
             Works
           </a>
           <div
@@ -112,14 +143,15 @@ export function Navbar() {
               ))}
             </div>
           </div>
-          <a href={hrefFor("about")} onClick={closeMenus}>
-            About
-          </a>
-          <a href={hrefFor("contact")} onClick={closeMenus}>
+          <a
+            href="/contact"
+            className={pathname === "/contact" ? "is-active" : undefined}
+            onClick={closeMenus}
+          >
             Contact
           </a>
         </nav>
-        <a className="site-start" href={hrefFor("contact")} onClick={closeMenus}>
+        <a className="site-start" href="/contact" onClick={closeMenus}>
           Start a project
           <span aria-hidden="true">→</span>
         </a>
@@ -135,7 +167,22 @@ export function Navbar() {
       </div>
       {menuOpen ? (
         <nav className="site-mobile" aria-label="Mobile">
-          <a href={hrefFor("projects")} onClick={closeMenus}>
+          <div className="site-mobile-meta">
+            <p className="site-avail">
+              <i aria-hidden="true" />
+              Available for work
+            </p>
+            <div className="site-channels">
+              {email ? (
+                <a className="site-mail" href={mailHref} onClick={closeMenus}>
+                  <FormattedEmail email={email} />
+                </a>
+              ) : null}
+              {email ? <span className="site-sep" aria-hidden="true">|</span> : null}
+              <WhatsAppLink className="site-wa" onClick={closeMenus} />
+            </div>
+          </div>
+          <a href="/works" onClick={closeMenus}>
             Works
           </a>
           <a href={hrefFor("services")} onClick={closeMenus}>
@@ -146,13 +193,10 @@ export function Navbar() {
               {service.title}
             </a>
           ))}
-          <a href={hrefFor("about")} onClick={closeMenus}>
-            About
-          </a>
-          <a href={hrefFor("contact")} onClick={closeMenus}>
+          <a href="/contact" onClick={closeMenus}>
             Contact
           </a>
-          <a className="site-start" href={hrefFor("contact")} onClick={closeMenus}>
+          <a className="site-start" href="/contact" onClick={closeMenus}>
             Start a project
             <span aria-hidden="true">→</span>
           </a>

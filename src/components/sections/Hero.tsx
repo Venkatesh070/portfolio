@@ -3,6 +3,7 @@ import { BrandLogo, type BrandName } from "@/components/ui/BrandLogo";
 import { TagConnectors } from "@/components/sections/TagConnectors";
 
 const portrait = "/images/Stylised South Asian Man Portrait Sticker.png";
+const brandAvatar = "/images/venkatesh-portrait.jpg";
 
 const stack: { name: BrandName | "more"; label: string }[] = [
   { name: "react", label: "React" },
@@ -21,7 +22,7 @@ export function Hero() {
       <section className="vp-hero" id="home">
         <header className="vp-nav">
           <a className="vp-brand" href="#home">
-            <Image src={portrait} alt="" width={42} height={42} />
+            <Image src={brandAvatar} alt="" width={42} height={42} />
             Venkatesh
           </a>
           <div className="vp-availability">
@@ -30,11 +31,10 @@ export function Hero() {
           </div>
           <nav className="vp-links" aria-label="Primary">
             <a href="#projects">Work</a>
-            <a href="#about">About</a>
             <a href="#services">Services</a>
-            <a href="#contact">Contact</a>
+            <a href="/contact">Contact</a>
           </nav>
-          <a className="vp-talk" href="#contact">
+          <a className="vp-talk" href="/contact">
             Let&apos;s Talk ↗
           </a>
         </header>
@@ -75,7 +75,7 @@ export function Hero() {
                 <a className="vp-primary" href="#projects">
                   View My Work <em>→</em>
                 </a>
-                <a className="vp-text" href="#contact">
+                <a className="vp-text" href="/contact">
                   Get in Touch
                 </a>
               </div>

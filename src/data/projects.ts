@@ -9,6 +9,8 @@ export const projects: Project[] = [
     slug: "tfs",
     name: "TFS — The Fragrance Shop",
     category: "E-commerce · Retail · Mobile Application",
+    featured: true,
+    platforms: ['React Native', 'Mobile', 'Case studies'],
     summary:
       "A mobile shopping experience for a fragrance and beauty retailer. Customers discover fragrances, browse collections, shop online, and access membership benefits.",
     description:
@@ -44,6 +46,8 @@ export const projects: Project[] = [
     slug: "propflo",
     name: "PropFlo",
     category: "Real Estate · CRM · Sales Automation",
+    featured: true,
+    platforms: ['React Native', 'Mobile', 'Case studies'],
     summary:
       "A real-estate customer lifecycle and sales platform for property developers. It covers leads, customer interactions, sales pipelines, inventory, site visits, and post-sales work.",
     description:
@@ -78,33 +82,60 @@ export const projects: Project[] = [
   },
   {
     slug: "clickit",
-    name: "Clickit",
-    category: "Digital Platform · Mobile Application",
-    summary: "A mobile platform project. A fuller product description is not published here.",
+    name: "ClickIt",
+    category: "Construction · Cement E-commerce · Mobile Application",
+    featured: true,
+    platforms: ['React Native', 'Mobile', 'Case studies'],
+    summary:
+      "A digital cement ordering platform for customers, distributors, and partners to browse products, place orders, and manage deliveries and payments.",
     description:
-      "Clickit is a mobile platform project. A detailed description of the business and its workflows is not published on this page.",
-    problem: "The product purpose is not published on this page.",
-    approach: "The public case study stays limited to the fact that this is a mobile platform project.",
-    contribution: "Engineering notes beyond the mobile platform are not published here.",
-    challenges: ["Keeping the public description limited to what is confirmed for this project."],
-    architecture: [{ name: "Mobile platform", detail: "A mobile application. Further system detail is not published here." }],
-    technologies: [],
+      "ClickIt is a digital cement ordering platform designed for customers, distributors, and business partners to browse products, place orders, and manage deliveries and payments.",
+    problem:
+      "Customers, distributors, and partners needed one place to order cement, track deliveries, manage invoices and payments, and follow performance.",
+    approach:
+      "The mobile client is React Native with JavaScript and TypeScript, Redux Toolkit, TanStack Query, REST APIs via Axios, React Navigation, and Firebase Cloud Messaging.",
+    contribution:
+      "React Native development, reusable UI components, API integration, ordering and payment workflows, invoice handling, performance work, and production issue resolution.",
+    challenges: [
+      "Connecting catalogue, ordering, delivery tracking, invoices, and payments in one mobile flow.",
+      "Keeping API-driven order and payment state reliable in production.",
+    ],
+    architecture: [
+      { name: "React Native", detail: "Mobile client for ordering and account workflows." },
+      { name: "Redux Toolkit / TanStack Query", detail: "Client state and server data." },
+      { name: "REST APIs", detail: "Orders, invoices, payments, and account data via Axios." },
+      { name: "Firebase Cloud Messaging", detail: "Push notifications." },
+    ],
+    technologies: [
+      "React Native",
+      "TypeScript",
+      "JavaScript",
+      "Redux Toolkit",
+      "TanStack Query",
+      "REST API",
+      "Axios",
+      "React Navigation",
+      "Firebase Cloud Messaging",
+    ],
     mockup: "mobile",
     inquiryType: "Mobile Application",
     features: [
-      {
-        title: "Mobile platform",
-        description: "A mobile application. The product purpose is not described further on this page.",
-        status: "completed",
-      },
+      { title: "Product catalogue", description: "Browse cement products.", status: "completed" },
+      { title: "Ordering", description: "Place orders and review order history.", status: "completed" },
+      { title: "Delivery tracking", description: "Follow deliveries after an order is placed.", status: "completed" },
+      { title: "Invoices and credit", description: "Invoice management and outstanding balance information.", status: "completed" },
+      { title: "Payments", description: "Payment management and proof-of-payment uploads.", status: "completed" },
+      { title: "Dashboards and alerts", description: "Performance dashboards and push notifications.", status: "completed" },
     ],
     image: "/images/clickit_construction_clean_1182x1330.webp",
-    imageAlt: "A construction worker using the Clickit app on a phone at a building site",
+    imageAlt: "A construction worker using the ClickIt app on a phone at a building site",
   },
   {
     slug: "assured-sum",
     name: "Assured Sum",
     category: "Fintech · Digital Lending · Financial Services",
+    featured: true,
+    platforms: ['React Native', 'Mobile', 'Case studies'],
     summary:
       "A digital lending platform that connects borrowers with lending partners through a loan application journey, from onboarding and eligibility to offers, KYC, and tracking.",
     description:
@@ -140,6 +171,8 @@ export const projects: Project[] = [
     slug: "zynking",
     name: "Zynking",
     category: "AI Networking · Startup Matchmaking · Mobile & Web",
+    featured: true,
+    platforms: ['Web', 'Mobile', 'Case studies'],
     summary:
       "Zynking (Zynk.ing) is an AI-powered, swipe-based business networking and startup matchmaking platform developed for PitchMatter. Designed as a centralized ecosystem, it connects founders, investors, mentors, job seekers, and vendors to pitch ideas, hire talent, and close deals.",
     description:
@@ -177,6 +210,8 @@ export const projects: Project[] = [
     slug: "mytelkom",
     name: "Telkom — MyTelkom",
     category: "Telecommunications · Customer Self-Service · Mobile Application",
+    featured: true,
+    platforms: ['React Native', 'Mobile', 'Case studies'],
     summary:
       "A telecommunications self-service application for accounts, bills, airtime and data, vouchers, catalogues, and customer support.",
     description:
@@ -210,6 +245,8 @@ export const projects: Project[] = [
     slug: "sathya",
     name: "Sathya Devotte",
     category: "Devotional Platform · E-commerce · Mobile Application",
+    featured: true,
+    platforms: ['Flutter', 'Mobile', 'Case studies'],
     summary:
       "A devotional mobile platform that combines spiritual content and services with shopping, pooja, and donations.",
     description:
@@ -245,7 +282,212 @@ export const projects: Project[] = [
     image: "/images/sathya_temple_laptop_mobile_1440x1080.webp",
     imageAlt: "Sathya on a laptop and phone, set in front of a temple",
   },
+  {
+    slug: "kk-surveys",
+    name: "KK Surveys & Strategies — ParaWheel",
+    category: "Governance · Research Intelligence",
+    featured: false,
+    platforms: ['Web'],
+    summary:
+      "A research and intelligence platform for structured field surveys, public sentiment, and reporting across legislative assembly segments.",
+    description:
+      "ParaWheel is a technology-driven research and intelligence platform designed to analyze governance and public leadership through structured field research, including surveys, sentiment tracking, reporting, and analytics.",
+    problem:
+      "Research teams needed a structured way to run field surveys, track public sentiment, and produce reporting across many assembly segments.",
+    approach:
+      "The public case study covers the confirmed product purpose around field surveys, assessments, sentiment tracking, reporting, and analytics. Exact implementation stack is not published here.",
+    contribution:
+      "Engineering contribution details for this project are not published on this page.",
+    challenges: [
+      "Keeping survey collection, assessments, and reporting in one research workflow.",
+      "Covering a wide geographic research scope without fracturing the data model.",
+    ],
+    architecture: [
+      { name: "Field research", detail: "Surveys and structured data collection." },
+      { name: "Reporting", detail: "Assessments, sentiment, and research insights." },
+    ],
+    technologies: [],
+    mockup: "platform",
+    inquiryType: "Web Application",
+    features: [
+      { title: "Field surveys", description: "Data collection through structured field surveys.", status: "completed" },
+      { title: "Performance assessments", description: "Survey-based performance assessments.", status: "completed" },
+      { title: "Public sentiment", description: "Tracking public sentiment from research inputs.", status: "completed" },
+      { title: "Reporting and analytics", description: "Structured reporting and research insights.", status: "completed" },
+    ],
+  },
+  {
+    slug: "good-to-grab",
+    name: "Good to Grab",
+    category: "Food-Tech · Marketplace",
+    featured: false,
+    platforms: ['Mobile'],
+    summary:
+      "A food-rescue marketplace that connects customers with restaurants and bakeries selling surplus food at discounted prices before it goes to waste.",
+    description:
+      "Good to Grab is a food-rescue marketplace that connects customers with restaurants and bakeries selling surplus food at discounted prices before it goes to waste. The business aims to reduce food waste, make food more affordable, help restaurants sell surplus inventory, and support responsible consumption.",
+    problem:
+      "Surplus food from restaurants and bakeries often goes to waste instead of reaching customers at a discount.",
+    approach:
+      "The public case study describes the marketplace purpose. Exact technology stack and contribution details are not published here.",
+    contribution:
+      "Engineering contribution details for this project are not published on this page.",
+    challenges: [
+      "Connecting surplus inventory from restaurants with customers before food is wasted.",
+    ],
+    architecture: [
+      { name: "Marketplace", detail: "Customers discover discounted surplus food from restaurants and bakeries." },
+    ],
+    technologies: [],
+    mockup: "mobile",
+    inquiryType: "Mobile Application",
+    features: [
+      { title: "Surplus food marketplace", description: "Connect customers with discounted surplus food.", status: "completed" },
+      { title: "Restaurant inventory", description: "Help restaurants sell surplus before it is wasted.", status: "completed" },
+    ],
+  },
+  {
+    slug: "mla-on-wheels",
+    name: "MLA on Wheels",
+    category: "Civic-Tech · Community Engagement",
+    featured: false,
+    platforms: ['Mobile'],
+    summary:
+      "A citizen grievance platform for submitting local complaints with photos and tracking resolution. A private initiative, not an official government application.",
+    description:
+      "MLA on Wheels is a citizen grievance platform that enables people to submit local complaints and track their resolution. It supports registration with phone and location details, village and mandal information, complaint submission with descriptions and photos, and status tracking. This was a private initiative, not an official government application.",
+    problem:
+      "Citizens needed a simple way to submit local complaints with location context and follow whether those complaints were open or assigned.",
+    approach:
+      "The product covers registration, location details, complaint submission with photos, and status tracking. Exact technology stack is not published here.",
+    contribution:
+      "Engineering contribution details for this project are not published on this page.",
+    challenges: [
+      "Capturing location context, complaint detail, and status in one citizen-facing flow.",
+    ],
+    architecture: [
+      { name: "Complaint intake", detail: "Registration, location, descriptions, and photos." },
+      { name: "Status tracking", detail: "Open, assigned, and total complaint information." },
+    ],
+    technologies: [],
+    mockup: "mobile",
+    inquiryType: "Mobile Application",
+    features: [
+      { title: "User registration", description: "Phone and location details for citizens.", status: "completed" },
+      { title: "Local context", description: "Village and mandal information with each complaint.", status: "completed" },
+      { title: "Complaint submission", description: "Descriptions and photo attachments.", status: "completed" },
+      { title: "Status tracking", description: "Total, open, and assigned complaint information.", status: "completed" },
+    ],
+  },
+  {
+    slug: "exness",
+    name: "Exness",
+    category: "Financial Services · Trading",
+    featured: false,
+    platforms: ['Web'],
+    summary:
+      "A financial trading platform. Exact project scope, features, and contribution for this portfolio entry are not published here.",
+    description:
+      "Exness is listed as a financial services and trading product. Exact implementation features, technology choices, and contribution boundaries for this portfolio entry have not been confirmed for publication.",
+    problem: "Project scope for this portfolio entry is not published on this page.",
+    approach: "The public listing stays limited until exact scope and contribution are confirmed.",
+    contribution: "Contribution details are not published on this page.",
+    challenges: ["Keeping the public listing limited to what is confirmed."],
+    architecture: [
+      { name: "Financial services", detail: "Trading-related product area. Further detail is not published here." },
+    ],
+    technologies: [],
+    mockup: "platform",
+    inquiryType: "Web Application",
+    features: [
+      {
+        title: "Portfolio listing",
+        description: "Listed as a financial services project. Detailed features are not published here.",
+        status: "completed",
+      },
+    ],
+  },
+  {
+    slug: "hdc",
+    name: "HDC",
+    category: "Project details not yet confirmed",
+    featured: false,
+    platforms: ['Other'],
+    summary:
+      "Project details for HDC are not yet confirmed for publication on this site.",
+    description:
+      "The full project name, industry, business purpose, features, and technology stack for HDC are not available for publication yet.",
+    problem: "Not published.",
+    approach: "Not published.",
+    contribution: "Not published.",
+    challenges: ["Waiting on confirmed project details before expanding this case study."],
+    architecture: [{ name: "Pending", detail: "Details are not published yet." }],
+    technologies: [],
+    mockup: "platform",
+    inquiryType: "Other",
+    features: [
+      {
+        title: "Pending details",
+        description: "A fuller case study will be added when project details are confirmed.",
+        status: "planned",
+      },
+    ],
+  },
+  {
+    slug: "timeless-detailing",
+    name: "Timeless Detailing",
+    category: "Project details not yet confirmed",
+    featured: false,
+    platforms: ['Other'],
+    summary:
+      "Product purpose, features, platform, and technology stack for Timeless Detailing still need confirmation before a full case study is published.",
+    description:
+      "Timeless Detailing is listed in the portfolio. Product purpose, features, platform, and technology stack still need confirmation for a full public case study.",
+    problem: "Not published.",
+    approach: "Not published.",
+    contribution: "Not published.",
+    challenges: ["Waiting on confirmed project details before expanding this case study."],
+    architecture: [{ name: "Pending", detail: "Details are not published yet." }],
+    technologies: [],
+    mockup: "platform",
+    inquiryType: "Other",
+    features: [
+      {
+        title: "Pending details",
+        description: "A fuller case study will be added when project details are confirmed.",
+        status: "planned",
+      },
+    ],
+  },
+  {
+    slug: "everquid",
+    name: "Everquid",
+    category: "Project details not yet confirmed",
+    featured: false,
+    platforms: ['Other'],
+    summary:
+      "Exact product, domain, features, and contribution for Everquid still need confirmation before a full case study is published.",
+    description:
+      "Everquid is listed in the portfolio. Exact product, business domain, features, and contribution still need confirmation for a full public case study.",
+    problem: "Not published.",
+    approach: "Not published.",
+    contribution: "Not published.",
+    challenges: ["Waiting on confirmed project details before expanding this case study."],
+    architecture: [{ name: "Pending", detail: "Details are not published yet." }],
+    technologies: [],
+    mockup: "platform",
+    inquiryType: "Other",
+    features: [
+      {
+        title: "Pending details",
+        description: "A fuller case study will be added when project details are confirmed.",
+        status: "planned",
+      },
+    ],
+  },
 ];
+
+export const featuredProjects = projects.filter((project) => project.featured);
 
 export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);

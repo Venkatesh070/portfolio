@@ -1,80 +1,108 @@
 import "server-only";
 
+import nodemailer from "nodemailer";
 import { Resend } from "resend";
+import {
+  buildEnquiryHtml,
+  buildEnquiryPlainText,
+  enquirySubject,
+} from "@/lib/enquiryEmailFormat";
+import { DEFAULT_CONTACT_EMAIL } from "@/lib/utils";
 import type { ContactPayload } from "@/lib/validations";
-import { projectBySlug } from "@/lib/utils";
 
-function escapeHtml(value: string) {
-  return value
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
+function receiverEmail() {
+  return (
+    process.env.CONTACT_RECEIVER_EMAIL?.trim() ||
+    process.env.NEXT_PUBLIC_EMAIL?.trim() ||
+    DEFAULT_CONTACT_EMAIL
+  );
 }
 
-function row(label: string, value: string) {
-  const safe = escapeHtml(value || "—");
-  return `<tr>
-    <td style="padding:8px 12px 8px 0;color:#5c6b82;vertical-align:top;white-space:nowrap;">${label}</td>
-    <td style="padding:8px 0;color:#122033;">${safe}</td>
-  </tr>`;
+/** Gmail account that owns the App Password (may differ from inbox). */
+function smtpUser() {
+  return (
+    process.env.GMAIL_USER?.trim() ||
+    process.env.NEXT_PUBLIC_EMAIL?.trim() ||
+    DEFAULT_CONTACT_EMAIL
+  );
 }
 
-export async function sendContactEmail(data: ContactPayload) {
-  const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to = process.env.CONTACT_RECEIVER_EMAIL?.trim();
+/** From display name = whatever the visitor typed as Full name. */
+function formFromName(data: ContactPayload) {
+  return data.name.trim().replaceAll('"', "") || "Website visitor";
+}
 
-  if (!apiKey || !to) {
-    throw new Error("EMAIL_NOT_CONFIGURED");
+function fromHeader(displayName: string, address: string) {
+  return `"${displayName}" <${address}>`;
+}
+
+function resendFromAddress() {
+  const configured = process.env.RESEND_FROM_EMAIL?.trim();
+  if (configured) {
+    const match = configured.match(/<([^>]+)>/);
+    if (match?.[1]) return match[1].trim();
+    if (configured.includes("@")) return configured;
+  }
+  return "onboarding@resend.dev";
+}
+
+async function sendViaGmail(data: ContactPayload) {
+  const password = process.env.GMAIL_APP_PASSWORD?.replace(/\s+/g, "").trim();
+  if (!password) {
+    throw new Error("GMAIL_NOT_CONFIGURED");
   }
 
-  const project = data.interest ? projectBySlug(data.interest) : undefined;
-  const subject = project
-    ? `Project inquiry about ${project.name} from ${data.name}`
-    : `Project inquiry: ${data.projectType} from ${data.name}`;
+  const user = smtpUser();
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: { user, pass: password },
+  });
 
-  const from =
-    process.env.RESEND_FROM_EMAIL?.trim() ||
-    "Venkatesh Portfolio <onboarding@resend.dev>";
+  const fromName = formFromName(data);
+  await transporter.sendMail({
+    from: fromHeader(fromName, user),
+    to: receiverEmail(),
+    replyTo: fromHeader(fromName, data.email),
+    subject: enquirySubject(data),
+    text: buildEnquiryPlainText(data),
+    html: buildEnquiryHtml(data),
+  });
+}
 
-  const text = [
-    `Name: ${data.name}`,
-    `Email: ${data.email}`,
-    `Company: ${data.company || "—"}`,
-    `Project type: ${data.projectType}`,
-    `Budget: ${data.budget || "—"}`,
-    `Project: ${project?.name || "—"}`,
-    "",
-    data.message,
-  ].join("\n");
+async function sendViaResend(data: ContactPayload) {
+  const apiKey = process.env.RESEND_API_KEY?.trim();
+  if (!apiKey) {
+    throw new Error("RESEND_NOT_CONFIGURED");
+  }
 
-  const html = `<div style="font-family:Inter,Segoe UI,sans-serif;line-height:1.5;">
-    <h1 style="font-size:18px;font-weight:600;color:#122033;">New project inquiry</h1>
-    <table style="border-collapse:collapse;font-size:14px;">
-      ${row("Name", data.name)}
-      ${row("Email", data.email)}
-      ${row("Company", data.company)}
-      ${row("Project type", data.projectType)}
-      ${row("Budget", data.budget)}
-      ${row("Project", project?.name ?? "")}
-    </table>
-    <p style="margin:20px 0 8px;color:#5c6b82;font-size:13px;">Project description</p>
-    <p style="white-space:pre-wrap;color:#122033;font-size:14px;">${escapeHtml(data.message)}</p>
-  </div>`;
-
+  const fromName = formFromName(data);
   const resend = new Resend(apiKey);
   const { error } = await resend.emails.send({
-    from,
-    to: [to],
+    from: fromHeader(fromName, resendFromAddress()),
+    to: [receiverEmail()],
     replyTo: data.email,
-    subject,
-    text,
-    html,
+    subject: enquirySubject(data),
+    text: buildEnquiryPlainText(data),
+    html: buildEnquiryHtml(data),
   });
 
   if (error) {
-    console.error("Resend rejected the contact email.");
+    console.error("Resend rejected the contact email.", error);
     throw new Error("EMAIL_SEND_FAILED");
   }
+}
+
+/** Gmail SMTP first, then Resend. */
+export async function sendContactEmail(data: ContactPayload) {
+  if (process.env.GMAIL_APP_PASSWORD?.trim()) {
+    await sendViaGmail(data);
+    return { provider: "gmail" as const };
+  }
+
+  if (process.env.RESEND_API_KEY?.trim()) {
+    await sendViaResend(data);
+    return { provider: "resend" as const };
+  }
+
+  throw new Error("EMAIL_NOT_CONFIGURED");
 }

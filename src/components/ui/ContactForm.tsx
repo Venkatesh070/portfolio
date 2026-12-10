@@ -6,10 +6,16 @@ import { useForm } from "react-hook-form";
 import { useSearchParams } from "next/navigation";
 import { ChevronDown } from "lucide-react";
 import { projects } from "@/data/projects";
-import { contactSchema, type ContactPayload } from "@/lib/validations";
+import {
+  budgetCurrencies,
+  contactSchema,
+  formatBudgetWithCurrency,
+  type BudgetCurrencyCode,
+  type ContactPayload,
+} from "@/lib/validations";
 import { isProjectType } from "@/lib/utils";
 import type { ContactResponse, ProjectType } from "@/types";
-import { budgetRanges, projectTypes } from "@/types";
+import { projectTypes } from "@/types";
 import { Button } from "@/components/ui/Button";
 
 const fieldClass =
@@ -26,6 +32,7 @@ function ContactFormFields({
 }) {
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
   const [serverMessage, setServerMessage] = useState("");
+  const [currency, setCurrency] = useState<BudgetCurrencyCode>("INR");
   const knownProject = projects.find((project) => project.slug === interest);
 
   useEffect(() => {
@@ -67,45 +74,62 @@ function ContactFormFields({
       return;
     }
 
-    const response = await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({
-        ...values,
-        interest: knownProject?.slug ?? "",
-        website: values.website ?? "",
-        formStartedAt: startedAt,
-      }),
-    });
+    const payload = {
+      ...values,
+      budget: formatBudgetWithCurrency(values.budget, currency),
+      interest: knownProject?.slug ?? "",
+      website: values.website ?? "",
+      formStartedAt: startedAt,
+    };
 
-    const data = (await response.json().catch(() => null)) as ContactResponse | null;
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+      });
 
-    if (!response.ok || !data?.ok) {
-      if (data?.fieldErrors) {
-        for (const [key, message] of Object.entries(data.fieldErrors)) {
-          if (!message) continue;
-          if (key === "name" || key === "email" || key === "company" || key === "projectType" || key === "budget" || key === "message") {
-            setError(key, { message });
+      const data = (await response.json().catch(() => null)) as ContactResponse | null;
+
+      if (!response.ok || !data?.ok) {
+        if (data?.fieldErrors) {
+          for (const [key, message] of Object.entries(data.fieldErrors)) {
+            if (!message) continue;
+            if (
+              key === "name" ||
+              key === "email" ||
+              key === "company" ||
+              key === "projectType" ||
+              key === "budget" ||
+              key === "message"
+            ) {
+              setError(key, { message });
+            }
           }
         }
+        setStatus("error");
+        setServerMessage(data?.message || "The message could not be sent. Please try again.");
+        return;
       }
-      setStatus("error");
-      setServerMessage(data?.message || "The message could not be sent. Please try again.");
-      return;
-    }
 
-    setStatus("success");
-    reset({
-      name: "",
-      email: "",
-      company: "",
-      projectType: defaultProjectType,
-      budget: "",
-      message: "",
-      interest: knownProject?.slug ?? "",
-      website: "",
-      formStartedAt: 0,
-    });
+      setStatus("success");
+      setCurrency("INR");
+      reset({
+        name: "",
+        email: "",
+        company: "",
+        projectType: defaultProjectType,
+        budget: "",
+        message: "",
+        interest: knownProject?.slug ?? "",
+        website: "",
+        formStartedAt: 0,
+      });
+    } catch (error) {
+      console.error("Enquiry delivery failed.", error);
+      setStatus("error");
+      setServerMessage("The enquiry could not be delivered. Please try again in a moment.");
+    }
   }
 
   if (status === "success") {
@@ -200,23 +224,32 @@ function ContactFormFields({
           </div>
         </Field>
 
-        <Field label="Budget range" htmlFor="budget" optional error={errors.budget?.message}>
-          <div className="relative">
+        <Field label="Budget" htmlFor="budget" optional error={errors.budget?.message}>
+          <div className="flex items-end gap-3 border-b border-black/20 focus-within:border-black">
+            <label className="sr-only" htmlFor="budget-currency">
+              Currency
+            </label>
             <select
-              id="budget"
-              className={`${fieldClass} appearance-none pr-10`}
-              aria-invalid={Boolean(errors.budget)}
-              aria-describedby={errors.budget ? "budget-error" : undefined}
-              {...register("budget")}
+              id="budget-currency"
+              value={currency}
+              onChange={(event) => setCurrency(event.target.value as BudgetCurrencyCode)}
+              className="shrink-0 appearance-none border-0 bg-transparent py-3 pr-6 text-sm font-semibold text-[#0e0e0e] outline-none"
             >
-              <option value="">Select a range</option>
-              {budgetRanges.map((range) => (
-                <option key={range} value={range}>
-                  {range}
+              {budgetCurrencies.map((item) => (
+                <option key={item.code} value={item.code}>
+                  {item.symbol} {item.label}
                 </option>
               ))}
             </select>
-            <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-3 h-4 w-4 -translate-y-1/2 text-faint" />
+            <input
+              id="budget"
+              className={`${fieldClass} border-0 focus:border-transparent`}
+              placeholder="e.g. 75,000"
+              maxLength={80}
+              aria-invalid={Boolean(errors.budget)}
+              aria-describedby={errors.budget ? "budget-error" : undefined}
+              {...register("budget")}
+            />
           </div>
         </Field>
       </div>

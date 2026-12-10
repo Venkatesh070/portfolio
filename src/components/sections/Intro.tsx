@@ -72,7 +72,7 @@ export function Intro() {
               <h3>What you get</h3>
               <p>
                 Clean TypeScript code, scalable application architecture, API integrations and deployment support — with
-                clear communication from development through launch. <a href="#about">About me →</a>
+                clear communication from development through launch.
               </p>
             </div>
           </article>

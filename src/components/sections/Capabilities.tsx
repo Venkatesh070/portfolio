@@ -42,26 +42,26 @@ export function Capabilities() {
             What I{" "}
             <span>
               take on
-              <svg className="ex-scribble" viewBox="0 0 300 28" preserveAspectRatio="none" aria-hidden="true">
+              <svg className="ex-scribble" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true">
                 <defs>
                   <linearGradient id="ex-ink" x1="0" y1="0" x2="1" y2="0">
                     <stop offset="0%" stopColor="#ffb088" />
-                    <stop offset="42%" stopColor="#ff4d1c" />
+                    <stop offset="45%" stopColor="#ff4d1c" />
                     <stop offset="100%" stopColor="#ff8a3d" />
                   </linearGradient>
                 </defs>
                 <path
                   className="ex-brush"
                   fill="url(#ex-ink)"
-                  d="M4 16 C 22 9, 48 7, 86 11 C 128 15, 156 8, 198 12 C 236 16, 264 8, 296 13 C 266 18, 232 22, 196 18 C 156 14, 126 21, 86 17 C 46 13, 22 20, 4 16 Z"
+                  d="M2 9 C 40 5, 90 7, 150 9 C 210 11, 260 6, 298 9 C 260 13, 210 15, 150 13 C 90 11, 40 13, 2 9 Z"
                 />
                 <path
                   className="ex-glint"
-                  d="M10 15 C 70 10, 140 13, 210 12 S 286 14, 292 13"
+                  d="M4 10 C 70 7, 150 10, 230 9 S 292 10, 296 10"
                   pathLength="1"
                   fill="none"
                   stroke="#fff7f2"
-                  strokeWidth="2.4"
+                  strokeWidth="1.5"
                   strokeLinecap="round"
                 />
               </svg>

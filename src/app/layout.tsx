@@ -3,6 +3,7 @@ import { Big_Shoulders, DM_Mono, DM_Sans, Inter, Manrope, Space_Grotesk } from "
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
+import { OrangeInk } from "@/components/ui/OrangeInk";
 import { Preloader } from "@/components/ui/Preloader";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getSiteUrl, site } from "@/lib/utils";
@@ -102,8 +103,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Skip to content
         </a>
         <Preloader />
+        <OrangeInk />
         <Navbar />
-        <main id="main">{children}</main>
+        <main id="main" className="ft-main">
+          {children}
+        </main>
         <Footer />
         <WhatsAppButton />
         <JsonLd />

@@ -51,8 +51,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
       <article className="py-12 sm:py-16">
         <Container>
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
-            <Link href="/#projects" className="hover:text-foreground">
-              Projects
+            <Link href="/works" className="hover:text-foreground">
+              Works
             </Link>
             <span aria-hidden="true"> / </span>
             <span className="text-foreground">{project.name}</span>
@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
           </div>
 
           <div className="mt-12">
-            <Button href="#contact">Discuss this project</Button>
+            <Button href="/contact">Discuss this project</Button>
           </div>
         </Container>
       </article>

@@ -1,5 +1,7 @@
 import { ContactForm, QueryContactForm } from "@/components/ui/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
+import { WhatsAppLink } from "@/components/ui/WhatsAppLink";
+import { FormattedEmail } from "@/components/ui/FormattedEmail";
 import {
   getPublicContacts,
   isEmail,
@@ -18,9 +20,10 @@ export function Contact({
   interest?: string;
 }) {
   const contacts = getPublicContacts();
+  const email = isEmail(contacts.email) ? contacts.email : "";
   const direct = [
-    isEmail(contacts.email)
-      ? { label: "Email", value: contacts.email, href: `mailto:${contacts.email}` }
+    email
+      ? { label: "Email", value: email, href: `mailto:${email}` }
       : null,
     contacts.whatsapp
       ? {
@@ -37,8 +40,6 @@ export function Contact({
       : null,
   ].filter((item): item is NonNullable<typeof item> => item !== null);
 
-  const email = direct.find((item) => item.label === "Email");
-
   return (
     <section className="border-t border-black/10 bg-[#f4f2ee] px-5 py-20 text-[#0e0e0e] sm:px-8 sm:py-28">
       <div id="contact" className="mx-auto grid max-w-6xl scroll-mt-20 gap-12 lg:grid-cols-[0.8fr_1.2fr]">
@@ -54,12 +55,18 @@ export function Contact({
               <>
                 {" "}
                 Or write to{" "}
-                <a className="text-[#0e0e0e] underline underline-offset-4" href={email.href}>
-                  {email.value}
+                <a className="mail-link" href={`mailto:${email}`}>
+                  <FormattedEmail email={email} />
                 </a>
-                .
               </>
             ) : null}
+            {contacts.whatsapp ? (
+              <>
+                {email ? ", or message me on " : " Or message me on "}
+                <WhatsAppLink className="wa-inline" />
+              </>
+            ) : null}
+            .
           </p>
           {direct.length > 0 ? (
             <ul className="mt-8 space-y-2 text-sm">

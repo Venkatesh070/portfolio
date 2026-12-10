@@ -7,7 +7,7 @@ export function SectionCta({ title, text }: { title: string; text: string }) {
         <p className="font-medium text-foreground">{title}</p>
         <p className="mt-1 max-w-xl text-sm leading-6 text-muted">{text}</p>
       </div>
-      <Button href="#contact" variant="secondary">
+      <Button href="/contact" variant="secondary">
         Start a Project
       </Button>
     </div>

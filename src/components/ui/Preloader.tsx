@@ -1,28 +1,43 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
+import { usePathname } from "next/navigation";
+
+const SEEN_KEY = "portfolio-preloader-seen";
 
 export function Preloader() {
+  const pathname = usePathname();
   const [gone, setGone] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
-    const onHome = window.location.pathname === "/";
+
+    const onHome = pathname === "/";
     if (onHome && window.location.hash) {
       history.replaceState(null, "", `${window.location.pathname}${window.location.search}`);
     }
     if (onHome) window.scrollTo(0, 0);
 
+    const root = document.documentElement;
+    const alreadySeen = sessionStorage.getItem(SEEN_KEY) === "1";
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
+
+    const openSite = () => {
       if (onHome) window.scrollTo(0, 0);
-      const skip = requestAnimationFrame(() => setGone(true));
-      return () => cancelAnimationFrame(skip);
+      root.classList.add("is-opened");
+      root.style.overflow = "";
+      sessionStorage.setItem(SEEN_KEY, "1");
+      setGone(true);
+    };
+
+    // Opening animation only once, and only on the home page.
+    if (!onHome || alreadySeen || reduced) {
+      openSite();
+      return;
     }
 
-    const root = document.documentElement;
     root.style.overflow = "hidden";
     const curtain = document.querySelector(".preloader");
     let closed = false;
@@ -32,12 +47,7 @@ export function Preloader() {
       if (event instanceof AnimationEvent && event.animationName !== "pre-leave") return;
       if (closed) return;
       closed = true;
-      release = window.setTimeout(() => {
-        if (onHome) window.scrollTo(0, 0);
-        root.classList.add("is-opened");
-        root.style.overflow = "";
-        setGone(true);
-      }, 520);
+      release = window.setTimeout(() => openSite(), 520);
     };
 
     curtain?.addEventListener("animationend", finish);
@@ -48,7 +58,7 @@ export function Preloader() {
       window.clearTimeout(release);
       root.style.overflow = "";
     };
-  }, []);
+  }, [pathname]);
 
   if (gone) return null;
 

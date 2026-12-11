@@ -35,7 +35,18 @@ export function Hero() {
             <a href="/contact">Contact</a>
           </nav>
           <a className="vp-talk" href="/contact">
-            Let&apos;s Talk ↗
+            Let&apos;s connect
+            <span className="vp-talk-arrow" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+                <path
+                  d="M3 7h8M7.5 3.5 11 7l-3.5 3.5"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
           </a>
         </header>
         <div className="vp-grid">
@@ -127,12 +138,12 @@ export function Hero() {
               <div className="vp-card">
                 <strong>Venkatesh Thanneeru</strong>
                 <small>Freelance Mobile &amp; Web Developer · Hyderabad</small>
-                <a className="vp-download" href="/Venkatesh-Thanneeru-Resume.pdf" download="Venkatesh-Thanneeru-Resume.pdf">
+                <a className="vp-download" href="/Venkatesh_resume.pdf" download="Venkatesh_resume.pdf">
                   Download CV <span>↓</span>
                 </a>
               </div>
               <div className="vp-foot">
-                <a href="/Venkatesh-Thanneeru-Resume.pdf">VIEW PDF</a>
+                <a href="/Venkatesh_resume.pdf">VIEW PDF</a>
                 <span>
                   <strong>AVAILABLE FOR WORK</strong>
                   <br />

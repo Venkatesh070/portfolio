@@ -25,8 +25,8 @@ export function Manifesto() {
         The work is the interface, the API, the data, and a release path the next person can still read.
       </p>
       <a
-        href="/Venkatesh-Thanneeru-Resume.pdf"
-        download="Venkatesh-Thanneeru-Resume.pdf"
+        href="/Venkatesh_resume.pdf"
+        download="Venkatesh_resume.pdf"
         className="mt-8 inline-flex text-sm text-white underline decoration-white/30 underline-offset-4"
       >
         Download resume

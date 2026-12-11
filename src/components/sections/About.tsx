@@ -46,8 +46,8 @@ export function About() {
             </p>
           </div>
           <a
-            href="/Venkatesh-Thanneeru-Resume.pdf"
-            download="Venkatesh-Thanneeru-Resume.pdf"
+            href="/Venkatesh_resume.pdf"
+            download="Venkatesh_resume.pdf"
             className="mt-6 inline-flex rounded-full bg-[#0e0e0e] px-5 py-3 text-sm text-white sm:mt-0"
           >
             Download CV

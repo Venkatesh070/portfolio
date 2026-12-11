@@ -1990,17 +1990,36 @@ html.is-opened .vp-tag {
 .vp-links a:hover { opacity: 0.65; }
 
 .vp-talk {
-  padding: 14px 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 18px 14px 22px;
   border-radius: 99px;
-  background: #ff790b;
-  color: white;
+  background: #fff;
+  color: #ff4d1c;
   font-size: 13px;
   font-weight: 800;
   text-decoration: none;
-  box-shadow: 0 8px 22px rgba(106, 41, 0, 0.2);
+  box-shadow: 0 8px 22px rgba(17, 17, 17, 0.08);
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.2s ease;
 }
 
-.vp-talk:hover { transform: translateY(-3px); }
+.vp-talk-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vp-talk:hover {
+  transform: translateY(-3px);
+  color: #f04314;
+  background: #fff;
+}
+
+.vp-talk:hover .vp-talk-arrow {
+  transform: translateX(3px);
+}
 
 .vp-grid {
   display: grid;
@@ -4690,12 +4709,13 @@ html.is-opened .vp-tag {
 
 .wa-tile-hit {
   position: relative;
-  display: block;
+  display: grid;
+  place-items: center;
   width: 100%;
   margin: 0;
   padding: 0;
   border: 0;
-  background: #141414;
+  background: #f3f1ec;
   color: inherit;
   text-align: left;
   cursor: pointer;
@@ -4707,21 +4727,22 @@ html.is-opened .vp-tag {
   border-radius: 28px 28px 0 0;
 }
 
-.wa-tile.is-tall .wa-tile-hit img,
+.wa-tile.is-tall .wa-tile-hit,
 .wa-tile.is-tall .wa-tile-empty {
   aspect-ratio: 3 / 4;
 }
 
-.wa-tile.is-wide .wa-tile-hit img,
+.wa-tile.is-wide .wa-tile-hit,
 .wa-tile.is-wide .wa-tile-empty {
   aspect-ratio: 5 / 4;
 }
 
 .wa-tile-hit img {
   width: 100%;
-  height: auto;
+  height: 100%;
   display: block;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -4886,7 +4907,9 @@ html.is-opened .vp-tag {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
+  background: #f3f1ec;
 }
 
 .wa-hover-empty {
@@ -5056,7 +5079,7 @@ html.is-opened .vp-tag {
 .wa-details-media {
   overflow: hidden;
   border-radius: 20px;
-  background: #141414;
+  background: #f3f1ec;
   box-shadow: 0 16px 36px rgba(17, 17, 17, 0.1);
 }
 
@@ -5064,7 +5087,8 @@ html.is-opened .vp-tag {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 5;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 @media (max-width: 1100px) {

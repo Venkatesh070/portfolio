@@ -11,14 +11,42 @@ export const metadata: Metadata = {
   alternates: { canonical: "/works" },
 };
 
+/** Mixed gallery order for /works only — home Selected Works stays unchanged. */
+const WORKS_ORDER = [
+  "hdc",
+  "clickit",
+  "good-to-grab",
+  "propflo",
+  "mla-on-wheels",
+  "sathya",
+  "everquid",
+  "tfs",
+  "kk-surveys",
+  "zynking",
+  "timeless-detailing",
+  "mytelkom",
+  "assured-sum",
+] as const;
+
+function worksProjects() {
+  const rank = new Map(WORKS_ORDER.map((slug, index) => [slug, index]));
+  return [...projects].sort((a, b) => {
+    const left = rank.get(a.slug) ?? Number.MAX_SAFE_INTEGER;
+    const right = rank.get(b.slug) ?? Number.MAX_SAFE_INTEGER;
+    return left - right;
+  });
+}
+
 export default function WorksPage() {
+  const galleryProjects = worksProjects();
+
   return (
     <div className="wa-page">
       <header className="wa-hero">
         <div className="wa-hero-title">
           <h1>
             Work
-            <sup>({projects.length})</sup>
+            <sup>({galleryProjects.length})</sup>
           </h1>
         </div>
         <div className="wa-hero-copy">
@@ -33,7 +61,7 @@ export default function WorksPage() {
         </div>
       </header>
 
-      <WorksGallery projects={projects} />
+      <WorksGallery projects={galleryProjects} />
     </div>
   );
 }

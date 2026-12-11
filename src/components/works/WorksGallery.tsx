@@ -17,7 +17,7 @@ const FILTER_ORDER = [
 
 export function WorksGallery({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<string>("All");
-  const [view, setView] = useState<ViewMode>("index");
+  const [view, setView] = useState<ViewMode>("grid");
   const [openSlug, setOpenSlug] = useState<string | null>(null);
   const [hoverSlug, setHoverSlug] = useState<string | null>(null);
   const [preview, setPreview] = useState({ x: 0, y: 0, on: false });
@@ -259,16 +259,6 @@ function ProjectDetails({ project }: { project: Project }) {
             </section>
           ) : null}
 
-          {project.technologies.length > 0 ? (
-            <section className="wa-details-block">
-              <h4>Technology</h4>
-              <ul className="wa-details-tech">
-                {project.technologies.map((tech) => (
-                  <li key={tech}>{tech}</li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
         </div>
 
         <aside className="wa-details-side">

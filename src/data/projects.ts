@@ -240,6 +240,9 @@ export const projects: Project[] = [
       { title: "Airtime, data, and vouchers", description: "Purchase airtime and data, and load vouchers.", status: "completed" },
       { title: "Catalogue and support", description: "Access catalogues and reach customer support.", status: "completed" },
     ],
+    image: "/images/myTelkom Self-Service App Showcase.png",
+    imageAlt:
+      "myTelkom telecom self-service app on four phones, covering login, usage, and data bundles",
   },
   {
     slug: "sathya",
@@ -284,14 +287,14 @@ export const projects: Project[] = [
   },
   {
     slug: "kk-surveys",
-    name: "KK Surveys & Strategies — ParaWheel",
-    category: "Governance · Research Intelligence",
+    name: "KK Surveys & Strategies",
+    category: "Research · Political Intelligence · Web Application",
     featured: false,
-    platforms: ['Web'],
+    platforms: ["Web", "Case studies"],
     summary:
-      "A research and intelligence platform for structured field surveys, public sentiment, and reporting across legislative assembly segments.",
+      "A data-driven research and political intelligence platform for large-scale field surveys, public opinion analysis, and governance insights.",
     description:
-      "ParaWheel is a technology-driven research and intelligence platform designed to analyze governance and public leadership through structured field research, including surveys, sentiment tracking, reporting, and analytics.",
+      "KK Surveys & Strategies is a research and political intelligence platform for structured field research. It supports large-scale field surveys, public opinion analysis, performance assessments, structured reporting, and analytics for governance insights.",
     problem:
       "Research teams needed a structured way to run field surveys, track public sentiment, and produce reporting across many assembly segments.",
     approach:
@@ -310,11 +313,15 @@ export const projects: Project[] = [
     mockup: "platform",
     inquiryType: "Web Application",
     features: [
-      { title: "Field surveys", description: "Data collection through structured field surveys.", status: "completed" },
+      { title: "Field surveys & data collection", description: "Large-scale structured field survey collection.", status: "completed" },
+      { title: "Public sentiment analysis", description: "Public opinion and sentiment from research inputs.", status: "completed" },
       { title: "Performance assessments", description: "Survey-based performance assessments.", status: "completed" },
-      { title: "Public sentiment", description: "Tracking public sentiment from research inputs.", status: "completed" },
-      { title: "Reporting and analytics", description: "Structured reporting and research insights.", status: "completed" },
+      { title: "Structured reports", description: "Structured reporting from field research.", status: "completed" },
+      { title: "Analytics & insights", description: "Analytics for governance and research insights.", status: "completed" },
     ],
+    image: "/images/KK Surveys Portfolio Showcase.png",
+    imageAlt:
+      "KK Surveys & Strategies research platform on a laptop and phone, with field survey and analytics features",
   },
   {
     slug: "good-to-grab",
@@ -345,6 +352,8 @@ export const projects: Project[] = [
       { title: "Surplus food marketplace", description: "Connect customers with discounted surplus food.", status: "completed" },
       { title: "Restaurant inventory", description: "Help restaurants sell surplus before it is wasted.", status: "completed" },
     ],
+    image: "/images/good_to_grab_portfolio_1182x1330.webp",
+    imageAlt: "Good to Grab surplus food marketplace showcase",
   },
   {
     slug: "mla-on-wheels",
@@ -378,60 +387,59 @@ export const projects: Project[] = [
       { title: "Complaint submission", description: "Descriptions and photo attachments.", status: "completed" },
       { title: "Status tracking", description: "Total, open, and assigned complaint information.", status: "completed" },
     ],
-  },
-  {
-    slug: "exness",
-    name: "Exness",
-    category: "Financial Services · Trading",
-    featured: false,
-    platforms: ['Web'],
-    summary:
-      "A financial trading platform. Exact project scope, features, and contribution for this portfolio entry are not published here.",
-    description:
-      "Exness is listed as a financial services and trading product. Exact implementation features, technology choices, and contribution boundaries for this portfolio entry have not been confirmed for publication.",
-    problem: "Project scope for this portfolio entry is not published on this page.",
-    approach: "The public listing stays limited until exact scope and contribution are confirmed.",
-    contribution: "Contribution details are not published on this page.",
-    challenges: ["Keeping the public listing limited to what is confirmed."],
-    architecture: [
-      { name: "Financial services", detail: "Trading-related product area. Further detail is not published here." },
-    ],
-    technologies: [],
-    mockup: "platform",
-    inquiryType: "Web Application",
-    features: [
-      {
-        title: "Portfolio listing",
-        description: "Listed as a financial services project. Detailed features are not published here.",
-        status: "completed",
-      },
-    ],
+    image: "/images/mla_on_wheels_portfolio_1182x1330.webp",
+    imageAlt: "MLA on Wheels citizen grievance app showcase",
   },
   {
     slug: "hdc",
-    name: "HDC",
-    category: "Project details not yet confirmed",
+    name: "HDC Hindu Dharma Chakram",
+    category: "Spiritual · Cultural Knowledge · Mobile & Web",
     featured: false,
-    platforms: ['Other'],
+    platforms: ["Flutter", "Mobile", "Web", "Case studies"],
     summary:
-      "Project details for HDC are not yet confirmed for publication on this site.",
+      "A spiritual and cultural knowledge platform to explore Hinduism, daily panchangam, festivals, devotional content, and spiritual services.",
     description:
-      "The full project name, industry, business purpose, features, and technology stack for HDC are not available for publication yet.",
-    problem: "Not published.",
-    approach: "Not published.",
-    contribution: "Not published.",
-    challenges: ["Waiting on confirmed project details before expanding this case study."],
-    architecture: [{ name: "Pending", detail: "Details are not published yet." }],
-    technologies: [],
-    mockup: "platform",
-    inquiryType: "Other",
-    features: [
-      {
-        title: "Pending details",
-        description: "A fuller case study will be added when project details are confirmed.",
-        status: "planned",
-      },
+      "HDC Hindu Dharma Chakram is a digital platform for spiritual and cultural knowledge. It brings together daily panchangam, festivals and vrats, devotional content, donations and services, spiritual resources, and multilingual support across mobile and web.",
+    problem:
+      "People needed one place to explore Hindu spiritual knowledge, daily panchangam, festivals, and related services without jumping between scattered sources.",
+    approach:
+      "A Flutter client talks to NestJS services on Node.js, with MongoDB Atlas for data, Firebase Auth and FCM for authentication and notifications, and AWS S3 with CloudFront for media delivery.",
+    contribution:
+      "The engineering scope covers the Flutter client, NestJS backend services, MongoDB Atlas data model, Firebase authentication and push notifications, and AWS media delivery.",
+    challenges: [
+      "Keeping panchangam, festivals, content, donations, and multilingual support in one product experience.",
+      "Serving media and notifications reliably across mobile and web clients.",
     ],
+    architecture: [
+      { name: "Flutter", detail: "Mobile and web client for spiritual content and services." },
+      { name: "NestJS", detail: "Node.js API services for the platform." },
+      { name: "MongoDB Atlas", detail: "Primary application data store." },
+      { name: "Firebase Auth & FCM", detail: "Authentication and push notifications." },
+      { name: "AWS S3 & CloudFront", detail: "Media storage and delivery." },
+    ],
+    technologies: [
+      "Flutter",
+      "Node.js",
+      "NestJS",
+      "MongoDB Atlas",
+      "Firebase Auth",
+      "Firebase Cloud Messaging",
+      "AWS S3",
+      "AWS CloudFront",
+    ],
+    mockup: "platform",
+    inquiryType: "Mobile Application",
+    features: [
+      { title: "Daily panchangam", description: "Daily panchangam and today’s spiritual information.", status: "completed" },
+      { title: "Festivals & vrats", description: "Festival and vrat information in one place.", status: "completed" },
+      { title: "Devotional content", description: "Devotional reading and spiritual content.", status: "completed" },
+      { title: "Donations & services", description: "Donation and spiritual service workflows.", status: "completed" },
+      { title: "Spiritual resources", description: "Resources for spiritual learning and practice.", status: "completed" },
+      { title: "Multilingual support", description: "Content and navigation across languages.", status: "completed" },
+    ],
+    image: "/images/HDC Spiritual Knowledge Platform Poster.png",
+    imageAlt:
+      "HDC Hindu Dharma Chakram on a laptop and phone, with panchangam, festivals, and spiritual features",
   },
   {
     slug: "timeless-detailing",
@@ -458,6 +466,8 @@ export const projects: Project[] = [
         status: "planned",
       },
     ],
+    image: "/images/timeless_detailing_portfolio_1182x1330.webp",
+    imageAlt: "Timeless Detailing project showcase",
   },
   {
     slug: "everquid",
@@ -484,6 +494,8 @@ export const projects: Project[] = [
         status: "planned",
       },
     ],
+    image: "/images/kynct_portfolio_1182x1330.webp",
+    imageAlt: "Everquid project showcase",
   },
 ];
 

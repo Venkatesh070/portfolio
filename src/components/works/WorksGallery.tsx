@@ -22,6 +22,11 @@ export function WorksGallery({ projects }: { projects: Project[] }) {
   const [hoverSlug, setHoverSlug] = useState<string | null>(null);
   const [preview, setPreview] = useState({ x: 0, y: 0, on: false });
   const rootRef = useRef<HTMLDivElement>(null);
+  const pendingHashSlug = useRef<string | null>(null);
+  const filterRef = useRef(filter);
+  const viewRef = useRef(view);
+  filterRef.current = filter;
+  viewRef.current = view;
 
   const counts = useMemo(() => {
     const next: Record<string, number> = { All: projects.length };
@@ -43,9 +48,15 @@ export function WorksGallery({ projects }: { projects: Project[] }) {
   const hoverProject = hoverSlug ? projects.find((project) => project.slug === hoverSlug) : null;
 
   useEffect(() => {
-    setOpenSlug(null);
     setHoverSlug(null);
     setPreview((prev) => ({ ...prev, on: false }));
+    if (pendingHashSlug.current) {
+      const slug = pendingHashSlug.current;
+      pendingHashSlug.current = null;
+      setOpenSlug(slug);
+      return;
+    }
+    setOpenSlug(null);
   }, [filter, view]);
 
   useEffect(() => {
@@ -62,6 +73,32 @@ export function WorksGallery({ projects }: { projects: Project[] }) {
     });
     return () => window.cancelAnimationFrame(frame);
   }, [openSlug]);
+
+  // Open a project when arriving from "View case study" (/works?from=case#work-slug).
+  useEffect(() => {
+    const openFromHash = () => {
+      const raw = window.location.hash.replace(/^#/, "");
+      const match = /^work-([a-z0-9-]+?)(?:-details)?$/.exec(raw);
+      if (!match) return;
+      const slug = match[1];
+      if (!projects.some((project) => project.slug === slug)) return;
+
+      const needsReset = filterRef.current !== "All" || viewRef.current !== "index";
+      if (needsReset) {
+        pendingHashSlug.current = slug;
+        setFilter("All");
+        setView("index");
+        return;
+      }
+
+      pendingHashSlug.current = null;
+      setOpenSlug(slug);
+    };
+
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [projects]);
 
   const toggle = (slug: string) => {
     setOpenSlug((current) => (current === slug ? null : slug));

@@ -102,10 +102,16 @@ export function WorkStack({ projects }: { projects: Project[] }) {
         }
         const current = card.getBoundingClientRect();
         const upcoming = next.getBoundingClientRect();
-        const progress = Math.min(1, Math.max(0, (current.bottom - upcoming.top) / current.height));
+        const span = Math.max(current.height, 1);
+        const progress = Math.min(1, Math.max(0, (current.bottom - upcoming.top) / span));
+        if (progress <= 0.001) {
+          card.style.transform = "";
+          card.style.opacity = "";
+          return;
+        }
         const scale = 1 - progress * 0.075;
         card.style.transform = `translate3d(0, ${-progress * 16}px, 0) scale(${scale})`;
-        card.style.opacity = String(1 - progress);
+        card.style.opacity = String(1 - progress * 0.85);
       });
     };
 
@@ -167,7 +173,7 @@ export function WorkStack({ projects }: { projects: Project[] }) {
     <div className="wk-list" ref={root}>
       {projects.map((project, index) => {
         const tone = tones[index % tones.length];
-        const href = `/projects/${project.slug}`;
+        const href = `/works?from=case#work-${project.slug}`;
         return (
           <div className="wk-slot" key={project.slug} style={{ zIndex: index + 1 }}>
             <article className="wk-card">

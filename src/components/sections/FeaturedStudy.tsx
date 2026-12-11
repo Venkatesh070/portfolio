@@ -19,7 +19,7 @@ export function FeaturedStudy() {
             Sathya
           </h2>
           <Link
-            href={`/projects/${project.slug}`}
+            href={`/works?from=case#work-${project.slug}`}
             className="mt-6 inline-flex rounded-xl bg-[#3b82f6] px-4 py-2 text-sm font-bold tracking-wide text-white"
           >
             CASE STUDY

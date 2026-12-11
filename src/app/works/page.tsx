@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { WorksGallery } from "@/components/works/WorksGallery";
+import { WorksHero } from "@/components/works/WorksHero";
 import { projects } from "@/data/projects";
 import { site } from "@/lib/utils";
 
@@ -44,25 +44,7 @@ export default function WorksPage() {
 
   return (
     <div className="wa-page">
-      <header className="wa-hero">
-        <div className="wa-hero-title">
-          <h1>
-            Work
-            <sup>({galleryProjects.length})</sup>
-          </h1>
-        </div>
-        <div className="wa-hero-copy">
-          <p>
-            Mobile apps and web products for startups, agencies, and businesses — retail, real
-            estate, fintech, telecom, construction, and product platforms, each scoped and built
-            for the job.
-          </p>
-          <Link href="/contact" className="wa-talk">
-            Talk about your project
-          </Link>
-        </div>
-      </header>
-
+      <WorksHero count={galleryProjects.length} />
       <WorksGallery projects={galleryProjects} />
     </div>
   );

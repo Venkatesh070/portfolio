@@ -37,7 +37,7 @@ function ProjectTile({
 }) {
   return (
     <Link
-      href={`/projects/${project.slug}`}
+      href={`/works?from=case#work-${project.slug}`}
       className="block overflow-hidden rounded-3xl bg-[#1b1b22] p-3 transition hover:bg-[#22222c]"
     >
       <div className={tall ? "min-h-[280px]" : "min-h-[180px]"}>

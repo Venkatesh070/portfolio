@@ -328,21 +328,31 @@ export function ContactInquiry() {
   return (
     <div className="ct-card">
       <div className="ct-steps" aria-label="Form progress">
-        {steps.map((item, index) => {
-          const active = index === step;
-          const done = index < step;
-          return (
-            <div
-              key={item.id}
-              className={`ct-step${active ? " is-active" : ""}${done ? " is-done" : ""}`}
-            >
-              <span>
-                {String(index + 1).padStart(2, "0")} {item.label}
-              </span>
-              {index < steps.length - 1 ? <i aria-hidden="true" /> : null}
-            </div>
-          );
-        })}
+        <p className="ct-steps-current">
+          <span className="ct-steps-count">
+            {String(step + 1).padStart(2, "0")}
+            <em> / {String(steps.length).padStart(2, "0")}</em>
+          </span>
+          <strong>{steps[step]?.label}</strong>
+        </p>
+        <div className="ct-steps-track">
+          {steps.map((item, index) => {
+            const active = index === step;
+            const done = index < step;
+            return (
+              <div
+                key={item.id}
+                className={`ct-step${active ? " is-active" : ""}${done ? " is-done" : ""}`}
+                aria-current={active ? "step" : undefined}
+              >
+                <span className="ct-step-text">
+                  {String(index + 1).padStart(2, "0")} {item.label}
+                </span>
+                <i aria-hidden="true" />
+              </div>
+            );
+          })}
+        </div>
       </div>
 
       {step === 0 ? (

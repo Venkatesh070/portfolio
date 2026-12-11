@@ -72,7 +72,6 @@ export function Footer() {
     if (!pin || !section || !upper || !lower || !stage || !meta) return;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const mobile = () => window.matchMedia("(max-width: 980px)").matches;
     let raf = 0;
     let upperH = 0;
     let lowerH = 0;
@@ -115,18 +114,6 @@ export function Footer() {
 
     const update = () => {
       raf = 0;
-      if (mobile()) {
-        section.style.removeProperty("height");
-        upper.style.maxHeight = "";
-        lower.style.maxHeight = "";
-        upper.style.opacity = "";
-        lower.style.opacity = "";
-        section.style.setProperty("--ft-fill", "1");
-        section.style.setProperty("--ft-p", "1");
-        section.classList.add("is-in", "is-name");
-        pin.style.height = "";
-        return;
-      }
 
       const viewH = window.innerHeight;
       const pinRect = pin.getBoundingClientRect();
@@ -138,7 +125,9 @@ export function Footer() {
       if (pinRect.bottom <= viewH + 1) peel = 1;
 
       // Hold Available-only briefly, then open upper + lower together.
-      const opened = Math.min(1, Math.max(0, (peel - 0.12) / 0.88));
+      // Slightly earlier open on short viewports so mobile still feels the scrub.
+      const openStart = window.matchMedia("(max-width: 980px)").matches ? 0.06 : 0.12;
+      const opened = Math.min(1, Math.max(0, (peel - openStart) / (1 - openStart)));
       const progress = reduced ? 1 : opened * opened * (3 - 2 * opened);
       const fill = reduced ? 1 : peel;
 
@@ -160,7 +149,7 @@ export function Footer() {
       upper.style.opacity = String(progress);
       lower.style.opacity = String(progress);
       section.classList.toggle("is-in", progress > 0.08 || fill > 0.02);
-      if (progress > 0.55) section.classList.add("is-name");
+      if (progress > 0.45) section.classList.add("is-name");
       else section.classList.remove("is-name");
     };
 

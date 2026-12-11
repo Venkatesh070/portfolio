@@ -51,7 +51,7 @@ export function ProjectCard({
             <TechTags items={project.technologies} />
           </div>
           <Link
-            href={`/projects/${project.slug}`}
+            href={`/works?from=case#work-${project.slug}`}
             className="mt-8 inline-flex items-center gap-1.5 text-sm font-medium text-accent-bright"
           >
             View case study

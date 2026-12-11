@@ -60,7 +60,6 @@ Until email is configured, the form returns a clear error and the visitor can us
 - Services: `src/data/services.ts`
 - Skills: `src/data/skills.ts`
 - Navigation labels: `src/data/navigation.ts`
-- Employment timeline: `src/data/experience.ts`
 
 To show a real project screenshot, add the file under `public/projects/` and set `image` and `imageAlt` on that project. Leave `image` unset to keep the layout preview.
 

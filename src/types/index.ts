@@ -87,14 +87,6 @@ export interface NavItem {
   id: string;
 }
 
-export interface ExperienceEntry {
-  period: string;
-  title: string;
-  organization: string;
-  location: string;
-  points: string[];
-}
-
 export interface ContactFieldErrors {
   name?: string;
   email?: string;

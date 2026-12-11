@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import { formatIstDate } from "@/lib/analyticsReport/dates";
 import { runDailyAnalyticsReport } from "@/lib/analyticsReport/runDailyReport";
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+// With nextConfig.cacheComponents, route segment configs like `runtime` / `dynamic`
+// are not allowed. This handler is request-driven (uses headers/searchParams).
 export const maxDuration = 60;
 
 function authorized(request: Request) {

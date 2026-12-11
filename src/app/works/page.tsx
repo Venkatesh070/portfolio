@@ -29,7 +29,9 @@ const WORKS_ORDER = [
 ] as const;
 
 function worksProjects() {
-  const rank = new Map(WORKS_ORDER.map((slug, index) => [slug, index]));
+  const rank = new Map<string, number>(
+    WORKS_ORDER.map((slug, index) => [slug, index]),
+  );
   return [...projects].sort((a, b) => {
     const left = rank.get(a.slug) ?? Number.MAX_SAFE_INTEGER;
     const right = rank.get(b.slug) ?? Number.MAX_SAFE_INTEGER;

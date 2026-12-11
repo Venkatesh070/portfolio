@@ -137,7 +137,7 @@ export function Hero() {
               <div className="vp-label">RÉSUMÉ</div>
               <div className="vp-card">
                 <strong>Venkatesh Thanneeru</strong>
-                <small>Freelance Mobile &amp; Web Developer · Hyderabad</small>
+                <small>Freelance Mobile &amp; Web Developer ·</small>
                 <a className="vp-download" href="/Venkatesh_resume.pdf" download="Venkatesh_resume.pdf">
                   Download CV <span>↓</span>
                 </a>

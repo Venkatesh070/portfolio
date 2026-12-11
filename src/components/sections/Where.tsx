@@ -5,7 +5,6 @@ export function Where() {
     <section id="experience" aria-labelledby="experience-title" className="border-t border-white/10 bg-black px-5 py-20 text-white sm:px-10 sm:py-28">
       <p className="text-sm tracking-[0.22em] text-white/45 uppercase">Where</p>
       <h2 id="experience-title" className="mt-4 text-5xl tracking-[-0.045em] sm:text-7xl">
-        Hyderabad
       </h2>
       <p className="mt-4 max-w-md text-sm leading-6 text-white/60">
         The base. Ideas get scoped here, then they get built and shipped.

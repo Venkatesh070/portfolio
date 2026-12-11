@@ -9,7 +9,7 @@ export const site = {
   title: "Venkatesh Thanneeru | Freelance Mobile & Web Developer",
   description:
     "Freelance mobile and web developer with 5+ years of experience engineering applications, APIs, and cloud deployment for startups, agencies, and businesses.",
-  location: "Hyderabad, India",
+  location: "India",
   availability: "Available for Projects",
 } as const;
 

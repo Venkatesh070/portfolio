@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, DM_Mono, DM_Sans, Inter, Manrope, Space_Grotesk } from "next/font/google";
+import { AnalyticsProvider } from "@/components/analytics/AnalyticsProvider";
 import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 import { WhatsAppButton } from "@/components/layout/WhatsAppButton";
@@ -104,6 +105,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </a>
         <Preloader />
         <OrangeInk />
+        <AnalyticsProvider />
         <Navbar />
         <main id="main" className="ft-main">
           {children}

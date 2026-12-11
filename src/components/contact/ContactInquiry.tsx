@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { trackEvent } from "@/lib/analytics";
 import { services } from "@/data/services";
 import {
   budgetCurrencies,
@@ -214,6 +215,10 @@ export function ContactInquiry() {
         setServerMessage(
           fieldMessage || data?.message || "The enquiry could not be sent. Please try again.",
         );
+        void trackEvent("enquiry_error", {
+          method: "contact_enquiry",
+          status: response.status,
+        });
         return;
       }
 
@@ -223,12 +228,19 @@ export function ContactInquiry() {
         telegram: Boolean(data.telegramSent),
       });
       setStatus("success");
+      void trackEvent("generate_lead", {
+        method: "contact_enquiry",
+        project_type: projectType,
+        scope,
+        currency,
+      });
     } catch (error) {
       console.error("Enquiry delivery failed.", error);
       setStatus("error");
       setServerMessage(
         "The enquiry could not be delivered. Please try again in a moment.",
       );
+      void trackEvent("enquiry_error", { method: "contact_enquiry" });
     } finally {
       setSubmitting(false);
     }

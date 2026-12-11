@@ -34,7 +34,7 @@ export function Hero() {
             <a href="#services">Services</a>
             <a href="/contact">Contact</a>
           </nav>
-          <a className="vp-talk" href="/contact">
+          <a className="vp-talk" href="/contact" data-analytics="Let's connect" data-analytics-id="start_project">
             Let&apos;s connect
             <span className="vp-talk-arrow" aria-hidden="true">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
@@ -86,7 +86,7 @@ export function Hero() {
                 <a className="vp-primary" href="#projects">
                   View My Work <em>→</em>
                 </a>
-                <a className="vp-text" href="/contact">
+                <a className="vp-text" href="/contact" data-analytics="Get in Touch" data-analytics-id="contact">
                   Get in Touch
                 </a>
               </div>

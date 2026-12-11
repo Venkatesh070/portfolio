@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { trackProjectView } from "@/lib/analytics";
 import type { Project } from "@/types";
 
 type ViewMode = "grid" | "index";
@@ -61,6 +62,14 @@ export function WorksGallery({ projects }: { projects: Project[] }) {
 
   useEffect(() => {
     if (!openSlug) return;
+    const project = projects.find((item) => item.slug === openSlug);
+    if (project) {
+      void trackProjectView({
+        projectName: project.name,
+        projectSlug: project.slug,
+        pagePath: `/works#work-${project.slug}`,
+      });
+    }
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const frame = window.requestAnimationFrame(() => {
       const target =
@@ -72,7 +81,7 @@ export function WorksGallery({ projects }: { projects: Project[] }) {
       });
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [openSlug]);
+  }, [openSlug, projects]);
 
   // Open a project when arriving from "View case study" (/works?from=case#work-slug).
   useEffect(() => {

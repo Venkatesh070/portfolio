@@ -86,7 +86,7 @@ export function WireField() {
               <div className="ai-status">
                 <p>
                   <i />
-                  Available for work · Freelance from April
+                  Available for work ·
                 </p>
                 <div className="ai-channels">
                   {email ? (

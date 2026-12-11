@@ -44,6 +44,32 @@ html {
   }
 }
 
+.route-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 80;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, #ff4d1c, #ff8a4c);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.page-transition {
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-progress {
+    display: none;
+  }
+
+  .page-transition {
+    will-change: auto;
+  }
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -3533,6 +3559,7 @@ html.is-opened .vp-tag {
 .ft-main {
   position: relative;
   z-index: 2;
+  overflow-x: clip;
   background: #f3f2ee;
 }
 

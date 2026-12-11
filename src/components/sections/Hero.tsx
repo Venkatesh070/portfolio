@@ -147,7 +147,7 @@ export function Hero() {
                 <span>
                   <strong>AVAILABLE FOR WORK</strong>
                   <br />
-                  Freelance · From April
+                  
                 </span>
               </div>
             </div>

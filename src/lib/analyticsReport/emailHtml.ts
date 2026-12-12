@@ -57,7 +57,7 @@ export function buildDailyAnalyticsEmailHtml(report: DailyAnalyticsReport) {
 
   const bodyRows =
     visitors.length === 0
-      ? `<tr><td colspan="10" style="padding:18px;color:#6b655c;">No visitors recorded for this day in BigQuery export yet.</td></tr>`
+      ? `<tr><td colspan="14" style="padding:18px;color:#6b655c;">No visitors recorded for this day in BigQuery export yet.</td></tr>`
       : visitors
           .map((visitor) => {
             const projects =
@@ -67,6 +67,10 @@ export function buildDailyAnalyticsEmailHtml(report: DailyAnalyticsReport) {
             return `
               <tr>
                 <td style="padding:12px 10px;border-bottom:1px solid #efeae3;white-space:nowrap;">${escapeHtml(visitor.visitorId)}</td>
+                <td style="padding:12px 10px;border-bottom:1px solid #efeae3;">${escapeHtml(visitor.visitorName)}</td>
+                <td style="padding:12px 10px;border-bottom:1px solid #efeae3;white-space:nowrap;">${escapeHtml(visitor.ipAddress)}</td>
+                <td style="padding:12px 10px;border-bottom:1px solid #efeae3;">${escapeHtml(visitor.deviceName)}</td>
+                <td style="padding:12px 10px;border-bottom:1px solid #efeae3;">${escapeHtml(visitor.deviceModel)}</td>
                 <td style="padding:12px 10px;border-bottom:1px solid #efeae3;white-space:nowrap;">${escapeHtml(formatVisitStamp(visitor.firstVisitAt))}</td>
                 <td style="padding:12px 10px;border-bottom:1px solid #efeae3;white-space:nowrap;">${escapeHtml(formatVisitStamp(visitor.lastVisitAt))}</td>
                 <td style="padding:12px 10px;border-bottom:1px solid #efeae3;text-align:right;">${visitor.totalVisits}</td>
@@ -102,10 +106,14 @@ export function buildDailyAnalyticsEmailHtml(report: DailyAnalyticsReport) {
 
       <div style="margin-top:18px;background:#fff;border-radius:22px;padding:18px;border:1px solid #e7e1d7;overflow:auto;">
         <h2 style="margin:0 0 12px;font-size:16px;">Visitor details</h2>
-        <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-size:12px;min-width:960px;">
+        <table width="100%" cellspacing="0" cellpadding="0" style="border-collapse:collapse;font-size:12px;min-width:1360px;">
           <thead>
             <tr style="background:#171513;color:#fff;">
               <th align="left" style="padding:12px 10px;">Visitor ID</th>
+              <th align="left" style="padding:12px 10px;">Visitor Name</th>
+              <th align="left" style="padding:12px 10px;">IP Address</th>
+              <th align="left" style="padding:12px 10px;">Device Name</th>
+              <th align="left" style="padding:12px 10px;">Device Model</th>
               <th align="left" style="padding:12px 10px;">First Visit (Date &amp; Time)</th>
               <th align="left" style="padding:12px 10px;">Last Visit (Date &amp; Time)</th>
               <th align="right" style="padding:12px 10px;">Total Visits</th>
@@ -122,7 +130,7 @@ export function buildDailyAnalyticsEmailHtml(report: DailyAnalyticsReport) {
           </tbody>
         </table>
         <p style="margin:14px 0 0;color:#8a8379;font-size:12px;">
-          Visitor IDs are anonymous labels mapped from Firebase <code>user_pseudo_id</code>. No emails, phone numbers, or names are included.
+          Visitor IDs are anonymous labels mapped from Firebase <code>user_pseudo_id</code>. Visitor name is shown only when the person entered it on the contact form; otherwise the row stays Anonymous.
         </p>
       </div>
     </div>
@@ -155,6 +163,10 @@ export function buildDailyAnalyticsEmailText(report: DailyAnalyticsReport) {
     lines.push(
       [
         visitor.visitorId,
+        `name=${visitor.visitorName}`,
+        `ip=${visitor.ipAddress}`,
+        `device=${visitor.deviceName}`,
+        `model=${visitor.deviceModel}`,
         formatVisitStamp(visitor.firstVisitAt),
         formatVisitStamp(visitor.lastVisitAt),
         `visits=${visitor.totalVisits}`,

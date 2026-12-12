@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { trackEvent } from "@/lib/analytics";
+import { trackEvent, trackVisitorName } from "@/lib/analytics";
 import { services } from "@/data/services";
 import {
   budgetCurrencies,
@@ -228,8 +228,10 @@ export function ContactInquiry() {
         telegram: Boolean(data.telegramSent),
       });
       setStatus("success");
+      void trackVisitorName(name);
       void trackEvent("generate_lead", {
         method: "contact_enquiry",
+        visitor_name: name.trim().slice(0, 80),
         project_type: projectType,
         scope,
         currency,
@@ -492,6 +494,9 @@ export function ContactInquiry() {
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
+                onBlur={() => {
+                  if (name.trim().length >= 2) void trackVisitorName(name);
+                }}
                 autoComplete="name"
                 placeholder="Your name"
               />

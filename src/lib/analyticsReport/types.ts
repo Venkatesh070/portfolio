@@ -1,6 +1,10 @@
 export type VisitorReportRow = {
   visitorId: string;
   userPseudoId: string;
+  visitorName: string;
+  ipAddress: string;
+  deviceName: string;
+  deviceModel: string;
   firstVisitAt: Date;
   lastVisitAt: Date;
   totalVisits: number;

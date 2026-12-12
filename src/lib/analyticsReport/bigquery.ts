@@ -112,6 +112,8 @@ export async function fetchDailyAnalyticsReport(
         event_name,
         event_timestamp,
         event_params,
+        user_properties,
+        device,
         DATETIME(TIMESTAMP_MICROS(event_timestamp), 'Asia/Kolkata') AS event_ist
       FROM ${fqDaily}
       WHERE REGEXP_CONTAINS(_TABLE_SUFFIX, r'^[0-9]{8}$')
@@ -125,6 +127,8 @@ export async function fetchDailyAnalyticsReport(
         event_name,
         event_timestamp,
         event_params,
+        user_properties,
+        device,
         DATETIME(TIMESTAMP_MICROS(event_timestamp), 'Asia/Kolkata') AS event_ist
       FROM ${fqIntraday}
       WHERE REGEXP_CONTAINS(_TABLE_SUFFIX, r'^[0-9]{8}$')
@@ -136,7 +140,20 @@ export async function fetchDailyAnalyticsReport(
         b.*,
         ${epInt("b", "ga_session_id")} AS session_id,
         ${epString("b", "project_name")} AS project_name,
-        ${epString("b", "cta_type")} AS cta_type
+        ${epString("b", "cta_type")} AS cta_type,
+        ${epString("b", "ip_address")} AS ip_address,
+        ${epString("b", "device_name")} AS custom_device_name,
+        ${epString("b", "device_model")} AS custom_device_model,
+        COALESCE(
+          NULLIF(TRIM(${epString("b", "visitor_name")}), ''),
+          NULLIF(TRIM((SELECT value.string_value FROM UNNEST(b.user_properties) WHERE key = 'visitor_name' LIMIT 1)), '')
+        ) AS visitor_name,
+        NULLIF(TRIM(IFNULL(b.device.mobile_brand_name, '')), '') AS device_brand,
+        NULLIF(TRIM(IFNULL(b.device.mobile_model_name, '')), '') AS device_model,
+        NULLIF(TRIM(IFNULL(b.device.operating_system, '')), '') AS device_os,
+        NULLIF(TRIM(IFNULL(b.device.operating_system_version, '')), '') AS device_os_version,
+        NULLIF(TRIM(IFNULL(b.device.category, '')), '') AS device_category,
+        NULLIF(TRIM(IFNULL(b.device.web_info.browser, '')), '') AS device_browser
       FROM bound b
       WHERE b.event_ist >= DATETIME(@day_start)
         AND b.event_ist < DATETIME(@day_end)
@@ -146,6 +163,22 @@ export async function fetchDailyAnalyticsReport(
         user_pseudo_id,
         MIN(event_ist) AS first_seen_ist
       FROM bound
+      GROUP BY user_pseudo_id
+    ),
+    known_names AS (
+      SELECT
+        user_pseudo_id,
+        ARRAY_AGG(NULLIF(TRIM(visitor_name), '') IGNORE NULLS ORDER BY event_timestamp DESC LIMIT 1)[SAFE_OFFSET(0)] AS visitor_name
+      FROM (
+        SELECT
+          user_pseudo_id,
+          event_timestamp,
+          COALESCE(
+            NULLIF(TRIM(${epString("b", "visitor_name")}), ''),
+            NULLIF(TRIM((SELECT value.string_value FROM UNNEST(b.user_properties) WHERE key = 'visitor_name' LIMIT 1)), '')
+          ) AS visitor_name
+        FROM bound b
+      )
       GROUP BY user_pseudo_id
     ),
     visitor_day AS (
@@ -172,7 +205,41 @@ export async function fetchDailyAnalyticsReport(
           d.event_name = 'start_project_click'
           OR d.cta_type = 'start_project'
         ) AS start_project_clicks,
-        ARRAY_AGG(DISTINCT IF(d.event_name = 'project_view', d.project_name, NULL) IGNORE NULLS) AS projects_viewed
+        ARRAY_AGG(DISTINCT IF(d.event_name = 'project_view', d.project_name, NULL) IGNORE NULLS) AS projects_viewed,
+        ARRAY_AGG(NULLIF(d.ip_address, 'unknown') IGNORE NULLS ORDER BY d.event_timestamp DESC LIMIT 1)[SAFE_OFFSET(0)] AS ip_address,
+        ARRAY_AGG(NULLIF(TRIM(d.visitor_name), '') IGNORE NULLS ORDER BY d.event_timestamp DESC LIMIT 1)[SAFE_OFFSET(0)] AS visitor_name,
+        ARRAY_AGG(
+          COALESCE(
+            NULLIF(TRIM(d.custom_device_name), ''),
+            NULLIF(TRIM(CONCAT(
+              IFNULL(d.device_brand, ''),
+              ' ',
+              IFNULL(COALESCE(d.device_model, d.device_os), ''),
+              IF(d.device_browser IS NULL, '', CONCAT(' · ', d.device_browser))
+            )), ''),
+            d.device_os,
+            d.device_category
+          )
+          IGNORE NULLS
+          ORDER BY d.event_timestamp DESC
+          LIMIT 1
+        )[SAFE_OFFSET(0)] AS device_name,
+        ARRAY_AGG(
+          COALESCE(
+            NULLIF(TRIM(d.custom_device_model), ''),
+            NULLIF(TRIM(CONCAT(
+              IFNULL(d.device_model, ''),
+              IF(d.device_model IS NOT NULL AND d.device_os_version IS NOT NULL, ' · ', ''),
+              IFNULL(d.device_os_version, ''),
+              IF(d.device_browser IS NULL, '', CONCAT(' · ', d.device_browser))
+            )), ''),
+            d.device_browser,
+            d.device_category
+          )
+          IGNORE NULLS
+          ORDER BY d.event_timestamp DESC
+          LIMIT 1
+        )[SAFE_OFFSET(0)] AS device_model
       FROM day_events d
       GROUP BY d.user_pseudo_id
     )
@@ -188,6 +255,10 @@ export async function fetchDailyAnalyticsReport(
       v.whatsapp_clicks AS whatsappClicks,
       v.start_project_clicks AS startProjectClicks,
       v.projects_viewed AS projectsViewed,
+      v.ip_address AS ipAddress,
+      COALESCE(NULLIF(TRIM(v.visitor_name), ''), k.visitor_name) AS visitorName,
+      v.device_name AS deviceName,
+      v.device_model AS deviceModel,
       CAST(f.first_seen_ist AS STRING) AS firstSeenIst,
       (
         DATE(f.first_seen_ist) >= DATE(@day_start)
@@ -195,6 +266,7 @@ export async function fetchDailyAnalyticsReport(
       ) AS isNewVisitor
     FROM visitor_day v
     LEFT JOIN first_seen f USING (user_pseudo_id)
+    LEFT JOIN known_names k USING (user_pseudo_id)
     ORDER BY v.first_visit_ist ASC
   `;
 
@@ -241,6 +313,10 @@ export async function fetchDailyAnalyticsReport(
         return {
           visitorId: `Visitor ${String(index + 1).padStart(3, "0")}`,
           userPseudoId: String(row.userPseudoId || ""),
+          visitorName: String(row.visitorName || row.visitorname || "").trim() || "Anonymous",
+          ipAddress: String(row.ipAddress || row.ipaddress || "").trim() || "Not recorded",
+          deviceName: String(row.deviceName || row.devicename || "").trim() || "Unknown device",
+          deviceModel: String(row.deviceModel || row.devicemodel || "").trim() || "Unknown model",
           firstVisitAt: new Date(String(row.firstVisitIst)),
           lastVisitAt: new Date(String(row.lastVisitIst)),
           totalVisits: Number(row.totalVisits || 0),

@@ -9,6 +9,7 @@ import {
   trackPageView,
   trackProjectView,
   trackScreenView,
+  trackVisitorContext,
 } from "@/lib/analytics";
 import { classifyCta } from "@/lib/analyticsCta";
 import { isFirebaseConfigured } from "@/lib/firebase";
@@ -81,6 +82,7 @@ export function FirebaseAnalytics() {
 
     void trackPageView(path);
     void trackScreenView(screen, "portfolio");
+    void trackVisitorContext();
 
     const project = projectFromPathOrHash(pathname, window.location.hash);
     const projectKey = project ? `${pathname}:${project.slug}` : null;

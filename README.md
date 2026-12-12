@@ -34,7 +34,7 @@ npm start          # serve the production build
 
 | Variable | Where it is used |
 | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Canonical URL, Open Graph, sitemap, JSON-LD |
+| `NEXT_PUBLIC_SITE_URL` | Canonical URL, Open Graph, sitemap, JSON-LD. Production must be `https://thanneeru.in` |
 | `NEXT_PUBLIC_EMAIL` | Mailto link. Shown only when it looks like an email |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp button and link. Digits only, country code included |
 | `NEXT_PUBLIC_LINKEDIN_URL` | LinkedIn link |

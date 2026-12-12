@@ -1,9 +1,11 @@
+import type { Metadata } from "next";
 import { LegalDoc, termsSections } from "@/components/legal/LegalDoc";
 import { getPublicContacts, isEmail, site } from "@/lib/utils";
 
-export const metadata = {
+export const metadata: Metadata = {
   title: `Terms of use | ${site.name}`,
   description: "Terms of use for Venkatesh Thanneeru’s portfolio and freelance engagements.",
+  alternates: { canonical: "/terms" },
 };
 
 export default function TermsPage() {

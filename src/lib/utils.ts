@@ -2,13 +2,16 @@ import { projects } from "@/data/projects";
 import type { ProjectType } from "@/types";
 import { projectTypes } from "@/types";
 
+/** Canonical production origin. Used for sitemap, robots, and metadata in production. */
+export const CANONICAL_SITE_URL = "https://thanneeru.in";
+
 export const site = {
   name: "Venkatesh Thanneeru",
   shortName: "Venkatesh",
   role: "Freelance Mobile & Web Application Developer",
-  title: "Venkatesh Thanneeru | Freelance Mobile & Web Developer",
+  title: "Venkatesh Thanneeru | React Native & Flutter Developer",
   description:
-    "Freelance mobile and web developer with 5+ years of experience engineering applications, APIs, and cloud deployment for startups, agencies, and businesses.",
+    "Explore Venkatesh Thanneeru's portfolio showcasing React Native, Flutter, React.js, Node.js and AWS development projects.",
   location: "India",
   availability: "Available for Projects",
 } as const;
@@ -17,9 +20,44 @@ export function cx(...parts: Array<string | false | null | undefined>) {
   return parts.filter(Boolean).join(" ");
 }
 
+/** True for a public absolute HTTPS origin (not localhost / preview hosts). */
+export function isPublicSiteUrl(value: string) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== "https:") return false;
+    const host = url.hostname.toLowerCase();
+    if (
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "0.0.0.0" ||
+      host.endsWith(".local") ||
+      host.endsWith(".vercel.app")
+    ) {
+      return false;
+    }
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Site origin for sitemap, robots, canonicals, and JSON-LD.
+ * Local development may use localhost. Production builds never emit localhost
+ * or Vercel preview hosts — they fall back to the canonical domain.
+ */
 export function getSiteUrl() {
-  const value = process.env.NEXT_PUBLIC_SITE_URL?.trim() || "http://localhost:3000";
-  return value.replace(/\/$/, "");
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "") || "";
+  const isProdBuild =
+    process.env.NODE_ENV === "production" || process.env.VERCEL_ENV === "production";
+
+  if (isProdBuild) {
+    if (configured && isPublicSiteUrl(configured)) return configured;
+    return CANONICAL_SITE_URL;
+  }
+
+  if (configured) return configured;
+  return "http://localhost:3000";
 }
 
 export const DEFAULT_WHATSAPP = "919515888052";

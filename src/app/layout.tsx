@@ -52,6 +52,9 @@ const dmMono = DM_Mono({
   display: "swap",
 });
 
+const googleVerification = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim();
+const bingVerification = process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION?.trim();
+
 export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   title: {
@@ -62,14 +65,28 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.name, url: getSiteUrl() }],
   creator: site.name,
-  alternates: { canonical: "/" },
+  publisher: site.name,
+  keywords: [
+    "Venkatesh Thanneeru",
+    "Thanneeru",
+    "Web and Mobile App Developer",
+    "Web Developer India",
+    "Mobile App Developer India",
+    "Full Stack Developer",
+    "React Developer",
+    "React Native Developer",
+    "Flutter Developer",
+    "Next.js Developer",
+    "Mobile App Developer Hyderabad",
+  ],
   openGraph: {
     type: "website",
     url: "/",
     title: site.title,
     description: site.description,
     siteName: site.name,
-    locale: "en_US",
+    locale: "en_IN",
+    alternateLocale: ["en_US", "en_GB"],
   },
   twitter: {
     card: "summary_large_image",
@@ -79,8 +96,23 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
   category: "technology",
+  ...(googleVerification || bingVerification
+    ? {
+        verification: {
+          ...(googleVerification ? { google: googleVerification } : {}),
+          ...(bingVerification ? { other: { "msvalidate.01": bingVerification } } : {}),
+        },
+      }
+    : {}),
 };
 
 export const viewport: Viewport = {

@@ -82,7 +82,7 @@ export function Navbar() {
     <header ref={bar} className={shown ? "site-bar" : "site-bar is-away"} inert={shown ? undefined : true}>
       <div className="site-left">
         <a className="site-brand" href={onHome ? "#home" : "/"}>
-          <Image src={brandAvatar} alt="" width={32} height={32} />
+          <Image src={brandAvatar} alt="Venkatesh Thanneeru" width={32} height={32} />
           Venkatesh
         </a>
         <div className="site-meta">

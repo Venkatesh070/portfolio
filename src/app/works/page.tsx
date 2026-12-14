@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { WorksGallery } from "@/components/works/WorksGallery";
 import { WorksHero } from "@/components/works/WorksHero";
 import { projects } from "@/data/projects";
-import { site } from "@/lib/utils";
+import { breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: `Work | ${site.name}`,
-  description:
-    "Mobile and web product work across retail, real estate, fintech, telecom, and platforms.",
-  alternates: { canonical: "/works" },
-};
+const description =
+  "Interactive portfolio gallery of web and mobile products by Venkatesh Thanneeru across retail, real estate, fintech, telecom and platforms.";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: "Works",
+  description,
+  path: "/works",
+});
 
 /** Mixed gallery order for /works only — home Selected Works stays unchanged. */
 const WORKS_ORDER = [
@@ -41,9 +44,24 @@ function worksProjects() {
 
 export default function WorksPage() {
   const galleryProjects = worksProjects();
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Works", path: "/works" },
+  ];
 
   return (
     <div className="wa-page">
+      <PageJsonLd
+        data={[
+          webPageJsonLd({
+            path: "/works",
+            name: "Works",
+            description,
+            breadcrumbs,
+          }),
+          breadcrumbJsonLd(breadcrumbs),
+        ]}
+      />
       <WorksHero count={galleryProjects.length} />
       <WorksGallery projects={galleryProjects} />
     </div>

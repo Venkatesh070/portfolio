@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Contact } from "@/components/sections/Contact";
+import { PageJsonLd } from "@/components/seo/PageJsonLd";
 import { Button } from "@/components/ui/Button";
 import { ProjectMockup } from "@/components/ui/ProjectMockup";
 import { Container } from "@/components/ui/SectionHeading";
 import { PlatformChips } from "@/components/ui/PlatformChips";
 import { getProject, projects } from "@/data/projects";
+import { absoluteUrl, breadcrumbJsonLd, buildPageMetadata, webPageJsonLd } from "@/lib/seo";
+import { CANONICAL_SITE_URL } from "@/lib/utils";
 
 type ProjectPageProps = {
   params: Promise<{ slug: string }>;
@@ -21,21 +24,12 @@ export async function generateMetadata({ params }: ProjectPageProps): Promise<Me
   const project = getProject(slug);
   if (!project) return {};
 
-  return {
+  return buildPageMetadata({
     title: project.name,
     description: project.summary,
-    alternates: { canonical: `/projects/${project.slug}` },
-    openGraph: {
-      title: `${project.name} | Venkatesh Thanneeru`,
-      description: project.summary,
-      url: `/projects/${project.slug}`,
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: `${project.name} | Venkatesh Thanneeru`,
-      description: project.summary,
-    },
-  };
+    path: `/projects/${project.slug}`,
+    ogType: "article",
+  });
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
@@ -45,12 +39,48 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   const completed = project.features.filter((feature) => feature.status === "completed");
   const planned = project.features.filter((feature) => feature.status === "planned");
+  const path = `/projects/${project.slug}`;
+  const breadcrumbs = [
+    { name: "Home", path: "/" },
+    { name: "Projects", path: "/projects" },
+    { name: project.name, path },
+  ];
+  const tech = project.technologies.length
+    ? project.technologies
+    : project.platforms || [];
 
   return (
     <>
+      <PageJsonLd
+        data={[
+          webPageJsonLd({
+            path,
+            name: project.name,
+            description: project.summary,
+            breadcrumbs,
+          }),
+          breadcrumbJsonLd(breadcrumbs),
+          {
+            "@type": "CreativeWork",
+            "@id": `${absoluteUrl(path)}#project`,
+            name: project.name,
+            description: project.summary,
+            url: absoluteUrl(path),
+            creator: { "@id": `${CANONICAL_SITE_URL}/#person` },
+            ...(tech.length ? { keywords: tech.join(", ") } : {}),
+            ...(project.image
+              ? { image: absoluteUrl(project.image) }
+              : {}),
+          },
+        ]}
+      />
       <article className="py-12 sm:py-16">
         <Container>
           <nav aria-label="Breadcrumb" className="text-sm text-muted">
+            <Link href="/projects" className="hover:text-foreground">
+              Projects
+            </Link>
+            <span aria-hidden="true"> / </span>
             <Link href="/works" className="hover:text-foreground">
               Works
             </Link>

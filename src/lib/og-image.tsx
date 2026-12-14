@@ -18,20 +18,21 @@ export function createOgImage() {
         }}
       >
         <div style={{ display: "flex", fontSize: 28, letterSpacing: 6, color: "#4c8dff" }}>
-          VENKATESH.
+          THANNEERU.IN
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 64, lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 920 }}>
-            Engineering digital products. Building what comes next.
+          <div style={{ fontSize: 58, lineHeight: 1.05, letterSpacing: -1.5, maxWidth: 980 }}>
+            Venkatesh Thanneeru
           </div>
-          <div style={{ marginTop: 24, fontSize: 28, color: "#a9b4c8" }}>
-            Freelance Mobile & Web Application Developer
+          <div style={{ marginTop: 18, fontSize: 30, color: "#a9b4c8", maxWidth: 920 }}>
+            Web & Mobile App Developer
           </div>
         </div>
-        <div style={{ display: "flex", gap: 28, fontSize: 22, color: "#8eb4ff" }}>
+        <div style={{ display: "flex", gap: 24, fontSize: 22, color: "#8eb4ff" }}>
+          <span>React</span>
+          <span>Next.js</span>
           <span>React Native</span>
           <span>Flutter</span>
-          <span>Next.js</span>
           <span>Node.js</span>
         </div>
       </div>

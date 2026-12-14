@@ -26,9 +26,9 @@ export function Intro() {
           Mobile engineering&nbsp; • &nbsp;Web development&nbsp; • &nbsp;Cloud
         </div>
         <h2 className="dk-reveal">
-          I build mobile apps
+          Web applications
           <br />
-          and web products that scale.
+          and mobile apps that scale.
           <span>From idea to launch.</span>
         </h2>
         <div className="dk-platforms dk-reveal">

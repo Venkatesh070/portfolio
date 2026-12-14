@@ -6557,3 +6557,182 @@ html.is-opened .vp-tag {
     justify-self: start;
   }
 }
+
+/* —— SEO content pages (about, services, projects index) —— */
+.seo-page {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 48px 20px 96px;
+  color: var(--foreground);
+}
+
+.seo-hero {
+  padding-bottom: 28px;
+  border-bottom: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+}
+
+.seo-crumbs {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.seo-crumbs a {
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.seo-crumbs a:hover {
+  color: var(--foreground);
+}
+
+.seo-kicker {
+  margin: 0;
+  font-family: var(--font-dm-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f47712;
+}
+
+.seo-hero h1 {
+  margin: 12px 0 0;
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-weight: 700;
+}
+
+.seo-intro {
+  margin: 16px 0 0;
+  max-width: 62ch;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.seo-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.seo-primary,
+.seo-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 12px 18px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.seo-primary {
+  background: #f47712;
+  color: #fff;
+}
+
+.seo-primary:hover {
+  filter: brightness(1.05);
+}
+
+.seo-secondary {
+  border: 1px solid color-mix(in oklab, var(--foreground) 16%, transparent);
+  color: var(--foreground);
+  background: transparent;
+}
+
+.seo-secondary:hover {
+  border-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+}
+
+.seo-body {
+  display: grid;
+  gap: 28px;
+  padding-top: 32px;
+}
+
+.seo-body h2 {
+  margin: 0 0 10px;
+  font-size: 1.35rem;
+  letter-spacing: -0.02em;
+}
+
+.seo-body p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 68ch;
+}
+
+.seo-related {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.seo-related a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.seo-cta-band {
+  margin-top: 8px;
+  padding: 22px;
+  border-radius: 18px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  background: color-mix(in oklab, #fff 70%, var(--background));
+}
+
+.seo-cta-band a {
+  color: #f47712;
+  font-weight: 600;
+}
+
+.seo-project-list {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 18px;
+}
+
+.seo-project-list li {
+  padding: 18px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in oklab, var(--foreground) 12%, transparent);
+  background: color-mix(in oklab, #fff 65%, var(--background));
+}
+
+.seo-project-list a {
+  color: var(--foreground);
+  text-decoration: none;
+}
+
+.seo-project-list a:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.seo-project-list p {
+  margin-top: 8px;
+}
+
+.seo-tech {
+  margin-top: 10px !important;
+  font-size: 0.85rem;
+  color: color-mix(in oklab, var(--muted) 85%, var(--foreground));
+}
+
+@media (max-width: 640px) {
+  .seo-page {
+    padding: 32px 16px 72px;
+  }
+}

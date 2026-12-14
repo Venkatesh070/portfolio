@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { LegalDoc, privacySections } from "@/components/legal/LegalDoc";
-import { getPublicContacts, isEmail, site } from "@/lib/utils";
+import { buildPageMetadata } from "@/lib/seo";
+import { getPublicContacts, isEmail } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: `Privacy policy | ${site.name}`,
+export const metadata: Metadata = buildPageMetadata({
+  title: "Privacy policy",
   description: "Privacy information for Venkatesh Thanneeru’s portfolio site.",
-  alternates: { canonical: "/privacy" },
-};
+  path: "/privacy",
+});
 
 export default function PrivacyPage() {
   const { email } = getPublicContacts();

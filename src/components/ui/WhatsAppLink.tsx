@@ -1,3 +1,4 @@
+import { withUtm } from "@/lib/seo";
 import { getPublicContacts, whatsappHref } from "@/lib/utils";
 
 type WhatsAppLinkProps = {
@@ -17,9 +18,16 @@ export function WhatsAppLink({
   return (
     <a
       className={["wa-chat", className].filter(Boolean).join(" ")}
-      href={whatsappHref(whatsapp)}
+      href={withUtm(whatsappHref(whatsapp), {
+        source: "website",
+        medium: "whatsapp",
+        campaign: "portfolio",
+        content: "whatsapp_button",
+      })}
       target="_blank"
       rel="noopener noreferrer"
+      data-analytics="WhatsApp"
+      data-analytics-id="whatsapp"
       onClick={onClick}
     >
       <span className="wa-chat-icon" aria-hidden="true">
@@ -40,5 +48,11 @@ export function WhatsAppGlyph({ size = 14 }: { size?: number }) {
 
 export function getWhatsAppChatHref() {
   const { whatsapp } = getPublicContacts();
-  return whatsapp ? whatsappHref(whatsapp) : "";
+  if (!whatsapp) return "";
+  return withUtm(whatsappHref(whatsapp), {
+    source: "website",
+    medium: "whatsapp",
+    campaign: "portfolio",
+    content: "chat_launcher",
+  });
 }

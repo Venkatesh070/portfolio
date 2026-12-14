@@ -22,7 +22,7 @@ export function Hero() {
       <section className="vp-hero" id="home">
         <header className="vp-nav">
           <a className="vp-brand" href="#home">
-            <Image src={brandAvatar} alt="" width={42} height={42} />
+            <Image src={brandAvatar} alt="Venkatesh Thanneeru" width={42} height={42} />
             Venkatesh
           </a>
           <div className="vp-availability">
@@ -52,7 +52,7 @@ export function Hero() {
         <div className="vp-grid">
           <div className="vp-stage">
             <div className="vp-code">&lt;h1&gt;</div>
-            <h1 className="vp-headline" id="home-title" aria-label="VENKATESH">
+            <h1 className="vp-headline" id="home-title" aria-label="Venkatesh Thanneeru, Web and Mobile App Developer">
               {"VENKATESH".split("").map((letter, index) => (
                 <span className="vp-letter" key={`${letter}-${index}`} style={{ animationDelay: `calc(var(--open, 0s) + ${index * 0.03}s)` }}>
                   {letter}
@@ -81,7 +81,7 @@ export function Hero() {
               AWS Cloud
             </div>
             <div className="vp-bottom">
-              <div className="vp-role">MOBILE &amp; WEB DEVELOPER</div>
+              <div className="vp-role">WEB &amp; MOBILE APP DEVELOPER</div>
               <div className="vp-actions">
                 <a className="vp-primary" href="#projects">
                   View My Work <em>→</em>
@@ -104,7 +104,7 @@ export function Hero() {
             <h2 className="vp-intro">
               Hi, I&apos;m <span>Venkatesh.</span>
               <br />
-              I build mobile and web products for startups, agencies, and businesses.
+              Web &amp; Mobile App Developer for startups, agencies, and businesses.
             </h2>
             <ul className="vp-features">
               <li>
@@ -137,13 +137,25 @@ export function Hero() {
               <div className="vp-label">RÉSUMÉ</div>
               <div className="vp-card">
                 <strong>Venkatesh Thanneeru</strong>
-                <small>Freelance Mobile &amp; Web Developer ·</small>
-                <a className="vp-download" href="/Venkatesh_resume.pdf" download="Venkatesh_resume.pdf">
+                <small>Web &amp; Mobile App Developer ·</small>
+                <a
+                  className="vp-download"
+                  href="/Venkatesh_resume.pdf"
+                  download="Venkatesh_resume.pdf"
+                  data-analytics="Download CV"
+                  data-analytics-id="resume_download"
+                >
                   Download CV <span>↓</span>
                 </a>
               </div>
               <div className="vp-foot">
-                <a href="/Venkatesh_resume.pdf">VIEW PDF</a>
+                <a
+                  href="/Venkatesh_resume.pdf"
+                  data-analytics="View resume PDF"
+                  data-analytics-id="resume_view"
+                >
+                  VIEW PDF
+                </a>
                 <span>
                   <strong>AVAILABLE FOR WORK</strong>
                   <br />

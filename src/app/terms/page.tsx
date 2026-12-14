@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { LegalDoc, termsSections } from "@/components/legal/LegalDoc";
-import { getPublicContacts, isEmail, site } from "@/lib/utils";
+import { buildPageMetadata } from "@/lib/seo";
+import { getPublicContacts, isEmail } from "@/lib/utils";
 
-export const metadata: Metadata = {
-  title: `Terms of use | ${site.name}`,
+export const metadata: Metadata = buildPageMetadata({
+  title: "Terms of use",
   description: "Terms of use for Venkatesh Thanneeru’s portfolio and freelance engagements.",
-  alternates: { canonical: "/terms" },
-};
+  path: "/terms",
+});
 
 export default function TermsPage() {
   const { email } = getPublicContacts();

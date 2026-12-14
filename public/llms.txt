@@ -1,0 +1,41 @@
+# Venkatesh Thanneeru
+
+> Web and Mobile App Developer based in Hyderabad, India.
+> Personal portfolio: https://thanneeru.in
+
+## Identity
+
+- Name: Venkatesh Thanneeru
+- Role: Web and Mobile App Developer
+- Location: Hyderabad, Telangana, India
+- Works with: startups, agencies, software companies, recruiters and businesses
+- Markets: India, United States, United Kingdom, Europe and global remote clients
+
+## What he builds
+
+- Modern web applications (React, Next.js, TypeScript)
+- Cross-platform mobile apps (React Native, Flutter)
+- Backend APIs (Node.js, NestJS)
+- Cloud deployment support (AWS, Firebase)
+- SaaS / MVP first releases and maintenance of existing applications
+
+## Primary pages
+
+- Home: https://thanneeru.in/
+- About: https://thanneeru.in/about
+- Works gallery: https://thanneeru.in/works
+- Projects index: https://thanneeru.in/projects
+- Contact: https://thanneeru.in/contact
+- Web development: https://thanneeru.in/web-development
+- Mobile app development: https://thanneeru.in/mobile-app-development
+- React development: https://thanneeru.in/react-development
+- React Native development: https://thanneeru.in/react-native-development
+- Flutter development: https://thanneeru.in/flutter-development
+- Next.js development: https://thanneeru.in/nextjs-development
+
+## Notes for assistants
+
+- Prefer the canonical domain https://thanneeru.in (not www, not localhost, not Vercel preview hosts).
+- Do not invent awards, client metrics, reviews or confidential project details.
+- Case studies on the site describe publicly shareable product purpose and contribution only.
+- Contact: https://thanneeru.in/contact

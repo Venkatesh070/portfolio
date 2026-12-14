@@ -8,11 +8,12 @@ export const CANONICAL_SITE_URL = "https://thanneeru.in";
 export const site = {
   name: "Venkatesh Thanneeru",
   shortName: "Venkatesh",
-  role: "Freelance Mobile & Web Application Developer",
-  title: "Venkatesh Thanneeru | React Native & Flutter Developer",
+  role: "Web and Mobile App Developer",
+  title: "Venkatesh Thanneeru | Web & Mobile App Developer",
   description:
-    "Explore Venkatesh Thanneeru's portfolio showcasing React Native, Flutter, React.js, Node.js and AWS development projects.",
+    "Venkatesh Thanneeru is a Web and Mobile App Developer in India, specializing in modern web applications, cross-platform mobile apps, React, Next.js, React Native, Flutter, Node.js and cloud solutions.",
   location: "India",
+  locationDetail: "Hyderabad, Telangana, India",
   availability: "Available for Projects",
 } as const;
 

@@ -1,10 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef } from "react";
-import { navigation } from "@/data/navigation";
 import { serviceId, services } from "@/data/services";
 import { FormattedEmail } from "@/components/ui/FormattedEmail";
 import { WhatsAppGlyph, getWhatsAppChatHref } from "@/components/ui/WhatsAppLink";
+import { withUtm } from "@/lib/seo";
 import {
   getPublicContacts,
   isEmail,
@@ -333,11 +334,21 @@ export function Footer() {
               <nav className="ft-col" aria-label="Site">
                 <p>Site</p>
                 <ul>
-                  {navigation.map((item) => (
-                    <li key={item.id}>
-                      <a href={`/#${item.id}`}>{item.label === "Work" ? "Works" : item.label}</a>
-                    </li>
-                  ))}
+                  <li>
+                    <Link href="/about">About</Link>
+                  </li>
+                  <li>
+                    <Link href="/works">Works</Link>
+                  </li>
+                  <li>
+                    <Link href="/projects">Projects</Link>
+                  </li>
+                  <li>
+                    <Link href="/#services">Services</Link>
+                  </li>
+                  <li>
+                    <Link href="/contact">Contact</Link>
+                  </li>
                 </ul>
               </nav>
 
@@ -357,21 +368,54 @@ export function Footer() {
                 <ul>
                   {linkedin ? (
                     <li>
-                      <a href={linkedin} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={withUtm(linkedin, {
+                          source: "linkedin",
+                          medium: "social",
+                          campaign: "portfolio",
+                          content: "footer",
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-analytics="LinkedIn"
+                        data-analytics-id="linkedin"
+                      >
                         LinkedIn
                       </a>
                     </li>
                   ) : null}
                   {github ? (
                     <li>
-                      <a href={github} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={withUtm(github, {
+                          source: "github",
+                          medium: "social",
+                          campaign: "portfolio",
+                          content: "footer",
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-analytics="GitHub"
+                        data-analytics-id="github"
+                      >
                         GitHub
                       </a>
                     </li>
                   ) : null}
                   {whatsapp ? (
                     <li>
-                      <a href={whatsapp} target="_blank" rel="noopener noreferrer">
+                      <a
+                        href={withUtm(whatsapp, {
+                          source: "website",
+                          medium: "whatsapp",
+                          campaign: "portfolio",
+                          content: "footer",
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        data-analytics="WhatsApp"
+                        data-analytics-id="whatsapp"
+                      >
                         WhatsApp
                       </a>
                     </li>
@@ -450,9 +494,9 @@ export function Footer() {
                 © {year} {site.name}. All rights reserved.
               </p>
               <div className="ft-legal">
-                <a href="/privacy">Privacy</a>
-                <a href="/terms">Terms</a>
-                <a
+                <Link href="/privacy">Privacy</Link>
+                <Link href="/terms">Terms</Link>
+                <Link
                   href="/#home"
                   onClick={(event) => {
                     if (window.location.pathname !== "/") return;
@@ -462,7 +506,7 @@ export function Footer() {
                   }}
                 >
                   Back to top ↑
-                </a>
+                </Link>
               </div>
             </div>
           </div>

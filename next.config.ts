@@ -4,8 +4,19 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  trailingSlash: false,
   images: {
     formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    return [
+      {
+        source: "/:path*",
+        has: [{ type: "host", value: "www.thanneeru.in" }],
+        destination: "https://thanneeru.in/:path*",
+        permanent: true,
+      },
+    ];
   },
   async headers() {
     return [
